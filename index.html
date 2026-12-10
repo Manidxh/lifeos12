@@ -1363,6 +1363,99 @@
   .mission-card .m-claim:disabled { background: var(--bg-elev-2); color: var(--text-mute); box-shadow: none; }
   .mission-card .m-claimed { font-size: .72rem; color: var(--success); font-weight: 700; }
 
+  /* ===== Misiones diarias v2 (v7) — tarjetas en Hoy ===== */
+  .dm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .dm-card {
+    background: linear-gradient(135deg, var(--bg-elev), color-mix(in srgb, var(--anime-blue) 8%, var(--bg-elev)));
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px; position: relative; overflow: hidden;
+  }
+  .dm-card .dm-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .dm-card .dm-cat {
+    font-size: .68rem; font-weight: 700; color: var(--anime-cyan);
+    display: flex; align-items: center; gap: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dm-card .dm-diff { font-size: .66rem; color: var(--text-mute); white-space: nowrap; }
+  .dm-card .dm-title { font-size: .86rem; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+  .dm-card .dm-desc { font-size: .74rem; color: var(--text-dim); line-height: 1.45; margin-bottom: 8px; }
+  .dm-card .dm-meta { display: flex; gap: 10px; align-items: baseline; font-size: .7rem; color: var(--text-mute); margin-bottom: 8px; }
+  .dm-card .dm-xp { color: var(--anime-gold-bright); font-weight: 700; font-size: .76rem; }
+  .dm-card .dm-actions { display: flex; gap: 8px; }
+  .dm-card .dm-btn { flex: 1; padding: 8px 10px; border-radius: 8px; font-size: .76rem; font-weight: 700; }
+  .dm-card .dm-btn.ok {
+    background: linear-gradient(135deg, var(--anime-gold), var(--anime-gold-bright)); color: #1a1208;
+    box-shadow: var(--anime-glow-gold);
+  }
+  .dm-card .dm-btn.no { flex: 0 0 auto; padding: 8px 12px; background: var(--bg-elev-2); color: var(--text-dim); border: 1px solid var(--border); }
+  .dm-card .dm-status { font-size: .72rem; font-weight: 700; padding: 4px 0; }
+  .dm-card.dm-done { border-color: color-mix(in srgb, var(--success) 45%, var(--border)); }
+  .dm-card.dm-done .dm-title { color: var(--success); }
+  .dm-card.dm-done .dm-status { color: var(--success); }
+  .dm-card.dm-abandoned { opacity: .55; }
+  .dm-card.dm-abandoned .dm-status { color: var(--text-mute); }
+  .dm-card .dm-repl { font-size: .62rem; color: var(--anime-violet-bright); font-weight: 700; margin-top: 6px; }
+  @media (max-width: 480px) { .dm-grid { grid-template-columns: 1fr; } }
+
+  /* ===== Desafíos extendidos (v7) — semanal / mensual / jefe ===== */
+  .extch-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+  .extch-card {
+    background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; position: relative; overflow: hidden;
+  }
+  .extch-card.x-boss {
+    border-color: color-mix(in srgb, var(--anime-violet) 45%, var(--border));
+    background:
+      radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--anime-violet) 18%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--bg-elev), color-mix(in srgb, var(--anime-deep) 45%, var(--bg-elev)));
+  }
+  .extch-card .xc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .extch-card .xc-tag {
+    font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 99px;
+    background: color-mix(in srgb, var(--anime-blue) 20%, transparent); color: var(--anime-blue-bright);
+  }
+  .extch-card.x-boss .xc-tag { background: color-mix(in srgb, var(--anime-violet) 25%, transparent); color: var(--anime-violet-bright); }
+  .extch-card .xc-reward { font-size: .74rem; font-weight: 700; color: var(--anime-gold-bright); white-space: nowrap; }
+  .extch-card .xc-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .extch-card .xc-desc { font-size: .8rem; color: var(--text-dim); margin-bottom: 10px; line-height: 1.45; }
+  .extch-card .xc-bar { height: 8px; background: var(--bg-elev-2); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+  .extch-card .xc-bar > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--anime-blue), var(--anime-violet)); transition: width .5s; }
+  .extch-card.xc-reached .xc-bar > span { background: linear-gradient(90deg, var(--anime-gold), var(--anime-gold-bright)); box-shadow: var(--anime-glow-gold); }
+  .extch-card .xc-prog { font-size: .7rem; color: var(--text-mute); margin-bottom: 10px; }
+  .extch-card .xc-actions { display: flex; gap: 8px; }
+  .extch-card .xc-btn { flex: 1; padding: 10px 14px; border-radius: 10px; font-size: .82rem; font-weight: 700; }
+  .extch-card .xc-btn.accept { background: linear-gradient(135deg, var(--anime-gold), var(--anime-gold-bright)); color: #1a1208; box-shadow: var(--anime-glow-gold); }
+  .extch-card .xc-btn.claim { background: linear-gradient(135deg, var(--anime-gold), var(--anime-gold-bright)); color: #1a1208; box-shadow: var(--anime-glow-gold); }
+  .extch-card .xc-btn[disabled] { background: var(--bg-elev-2); color: var(--text-mute); box-shadow: none; }
+  .extch-card .xc-done { font-size: .8rem; color: var(--success); font-weight: 700; }
+  .extch-card.xc-done { border-color: color-mix(in srgb, var(--success) 40%, var(--border)); }
+
+  /* ===== Favoritas de frases y pregunta de reflexión (v7) ===== */
+  .quote-card .quote-question {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, var(--border) 70%, transparent);
+    font-size: .78rem; color: var(--text-dim); font-style: italic;
+  }
+  .quote-card .quote-question b { color: var(--anime-cyan); font-style: normal; }
+  .quote-card .quote-question .q-reflect {
+    margin-top: 6px; background: none; border: 1px solid var(--border); color: var(--anime-cyan);
+    font-size: .7rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer;
+  }
+  .quote-card .quote-fav { color: var(--anime-gold-bright); }
+  .qfav-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .qfav-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; }
+  .qfav-item .q-text { font-size: .8rem; line-height: 1.45; margin-bottom: 6px; }
+  .qfav-item .q-foot { display: flex; justify-content: space-between; align-items: center; font-size: .68rem; color: var(--text-mute); }
+  .qfav-item .q-remove { background: none; border: none; color: var(--text-mute); cursor: pointer; font-size: .9rem; }
+
+  /* ===== Estadísticas de misiones por categoría (v7) ===== */
+  .mcat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mcat-cell { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 8px; text-align: center; }
+  .mcat-cell .ic { font-size: 1.1rem; line-height: 1.2; }
+  .mcat-cell .v { font-size: 1.1rem; font-weight: 700; color: var(--anime-gold-bright); }
+  .mcat-cell .l { font-size: .6rem; color: var(--text-mute); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+  @media (max-width: 480px) { .mcat-grid { grid-template-columns: repeat(3, 1fr); } }
+
   /* ===== Desafíos (zona de confort, Fase 3) ===== */
   .challenge-hero {
     background:
@@ -2503,6 +2596,15 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       <div class="today-challenge" id="today-challenge"></div>
     </div>
 
+    <!-- Misiones diarias v2 (v7): 3-5 misiones del motor de selección local -->
+    <div class="section" data-gamified id="dm-section">
+      <div class="section-head">
+        <h2 data-i18n="dm.title">Misiones de hoy</h2>
+        <span class="count" id="dm-count">0/0</span>
+      </div>
+      <div class="dm-grid" id="dm-grid"></div>
+    </div>
+
     <div class="quote-card" id="quote-card">
       <div class="quote-body">
         <p class="quote-text" id="quote-text"></p>
@@ -2514,8 +2616,10 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
           <div class="quote-actions">
             <button id="quote-shuffle" title="Otra frase">↻ <span data-i18n="quote.next">Otra</span></button>
             <button id="quote-copy" title="Copiar">⧉</button>
+            <button id="quote-fav" title="Favorita">♡</button>
           </div>
         </div>
+        <div class="quote-question" id="quote-question" style="display:none"></div>
       </div>
     </div>
 
@@ -2631,6 +2735,14 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
         <span class="journal-count" id="journal-count"></span>
       </div>
     </div>
+    <!-- Frases guardadas (v7) — solo visible si hay favoritas -->
+    <div class="section" id="qfav-section" style="display:none">
+      <div class="section-head">
+        <h2 data-i18n="qfav.title">Frases guardadas</h2>
+        <span class="count" id="qfav-count">0</span>
+      </div>
+      <div class="qfav-list" id="qfav-list"></div>
+    </div>
     <div id="journal-list"></div>
   </section>
 
@@ -2711,6 +2823,13 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
       </div>
       <div class="missions-grid" id="missions-grid"></div>
     </div>
+    <!-- Estadísticas de misiones diarias por categoría (v7) -->
+    <div class="section" data-gamified id="dm-stats-section" style="display:none">
+      <div class="section-head">
+        <h2 data-i18n="dm.statsTitle">Misiones por categoría · 30 días</h2>
+      </div>
+      <div class="mcat-grid" id="mcat-grid"></div>
+    </div>
     <div class="section">
       <div class="section-head"><h2 data-i18n="progress.titles">Títulos</h2></div>
       <div class="title-selector" id="title-selector"></div>
@@ -2744,6 +2863,8 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
     <div class="page-sub" data-i18n="challenges.sub">Sal de tu zona de confort, un día a la vez</div>
 
     <div class="challenge-hero" id="challenge-hero"></div>
+    <!-- Desafíos extendidos (v7): semanal, mensual y jefe -->
+    <div class="extch-grid" id="extch-wrap"></div>
     <div class="challenge-stats" id="challenge-stats"></div>
 
     <div class="section">
@@ -2960,7 +3081,17 @@ body:not([data-page="today"]) .topbar .icon-btn#btn-coach { display: flex; }
           <button data-v="anime" class="active">⚔️ <span data-i18n="quote.cat.anime_long">Anime</span></button>
           <button data-v="philosopher" class="active">📜 <span data-i18n="quote.cat.philosopher_long">Filósofo</span></button>
           <button data-v="original" class="active">✨ <span data-i18n="quote.cat.original_long">Original</span></button>
+          <button data-v="direct" class="active">🔥 <span data-i18n="quote.cat.direct_long">Directas</span></button>
+          <button data-v="reflect" class="active">💭 <span data-i18n="quote.cat.reflect_long">Reflexivas</span></button>
         </div>
+      </div>
+    </div>
+
+    <div class="section" data-gamified>
+      <div class="section-head"><h2 data-i18n="settings.missionsCfg">Misiones diarias</h2></div>
+      <div class="field"><label data-i18n="settings.availMin">Tiempo disponible al día</label><br>
+        <small data-i18n="settings.availMinHint" style="display:block;margin-bottom:8px">Minutos que puedes dedicar a las misiones: se generan entre 3 y 5 según este tiempo y tu energía.</small>
+        <input type="number" id="set-avail-min" min="15" max="180" step="5">
       </div>
     </div>
 
@@ -3811,6 +3942,19 @@ const I18N = {
     "progress.learnMin":"Min. estudio","progress.projectsDone":"Proyectos","progress.achievements":"Logros","progress.titles":"Títulos",
     "progress.changeAvatar":"Cambiar avatar","progress.removeAvatar":"Quitar","progress.avatarTooBig":"La imagen es demasiado grande (máx 2 MB)","progress.avatarSaved":"Avatar actualizado","progress.avatarRemoved":"Avatar eliminado",
     "progress.missions":"Misiones","missions.daily":"Diaria","missions.weekly":"Semanal","missions.claim":"Reclamar","missions.claimed":"Reclamada","missions.resetInfo":"Se renuevan solas cada día/semana",
+    // Misiones diarias v2 (v7)
+    "dm.title":"Misiones de hoy","dm.empty":"Sin misiones todavía: se generan al abrir la aplicación.","dm.complete":"Completar","dm.abandon":"Abandonar","dm.completed":"Completada","dm.abandoned":"Abandonada",
+    "dm.abandonToast":"Misión abandonada. Aquí tienes un reemplazo.","dm.abandonNoRep":"Misión abandonada. Sin más reemplazos hoy.","dm.completeToast":"Misión completada","dm.confirmAbandon":"¿Abandonar esta misión? No pierdes XP, pero quedará registrada.",
+    "dm.difficulty":"Dificultad","dm.minutes":"min","dm.statsTitle":"Misiones por categoría · 30 días","dm.statsEmpty":"Completa misiones para ver tu distribución",
+    // Frases: favoritas y preguntas (v7)
+    "quote.fav":"Guardar como favorita","quote.unfav":"Quitar de favoritas","quote.question":"Pregunta de reflexión","quote.reflect":"Reflexionar en el diario",
+    "quote.cat.direct":"Directa","quote.cat.reflect":"Reflexiva","quote.cat.direct_long":"Directas","quote.cat.reflect_long":"Reflexivas",
+    "qfav.title":"Frases guardadas","qfav.empty":"Toca el corazón de una frase para guardarla aquí.",
+    // Desafíos extendidos (v7)
+    "ext.weekly":"Desafío semanal","ext.monthly":"Desafío mensual","ext.boss":"Desafío jefe","ext.accept":"Aceptar","ext.claim":"Reclamar","ext.claimed":"Reclamado",
+    "ext.active":"Activo","ext.pending":"Sin aceptar","ext.reward":"Recompensa","ext.noReward":"Reclama cuando cumplas el objetivo","ext.accepted":"¡Desafío aceptado! A por ello.","ext.bossTag":"JEFE",
+    // Ajustes (v7)
+    "settings.missionsCfg":"Misiones diarias","settings.availMin":"Tiempo disponible al día","settings.availMinHint":"Minutos que puedes dedicar a las misiones: se generan entre 3 y 5 según este tiempo y tu energía.",
     "challenges.title":"Desafíos","challenges.sub":"Sal de tu zona de confort, un día a la vez","challenges.history":"Historial",
     "knowledge.title":"Conocimiento","knowledge.sub":"Tu segunda mente: notas, ideas y enlaces","knowledge.formTitle":"Nueva nota","knowledge.titleField":"Título","knowledge.contentField":"Contenido","knowledge.tagsField":"Etiquetas (separadas por coma)","knowledge.urlField":"URL (opcional)",
     "finance.title":"Finanzas","finance.sub":"Tus ingresos y gastos de un vistazo","finance.formTitle":"Movimiento","finance.type":"Tipo","finance.expense":"Gasto","finance.income":"Ingreso","finance.amount":"Importe","finance.category":"Categoría","finance.note":"Nota (opcional)","finance.recent":"Movimientos recientes","finance.add":"+ Añadir",
@@ -3853,7 +3997,7 @@ const I18N = {
     "attr.concentracion":"Concentración",
     "skills.title":"Árbol de habilidades","skills.hint":"Los puntos crecen con tu actividad real: foco, estudio y días activos","skills.pts":"pts","skills.unlocked":"Habilidad desbloqueada","skills.reqLevel":"Nivel {n}","skills.reqSkill":"Requiere {s}","skills.branch.concentracion":"Concentración","skills.branch.sabiduria":"Sabiduría","skills.branch.constancia":"Constancia",
     "timeline.title":"Línea temporal","timeline.empty":"Tu historia empieza con tu primera acción","timeline.emptyMonth":"Sin actividad este mes",
-    "tl.TASK_COMPLETED":"Tarea completada","tl.HABIT_MIN_REACHED":"Hábito (mínimo)","tl.HABIT_TARGET_REACHED":"Hábito (objetivo)","tl.LEARNING_COMPLETED":"Sesión de aprendizaje","tl.GOAL_COMPLETED":"Objetivo completado","tl.PROJECT_COMPLETED":"Proyecto completado","tl.FOCUS_SESSION":"Sesión de concentración","tl.FOCUS_COMBO_DAY":"Combo de foco (3 sesiones)","tl.ENERGY_LOG":"Registro de energía","tl.REVIEW_DAILY":"Revisión diaria","tl.REVIEW_WEEKLY":"Revisión semanal","tl.REVIEW_MONTHLY":"Revisión mensual","tl.STREAK_7":"Racha 7 días","tl.STREAK_30":"Racha 30 días","tl.STREAK_100":"Racha 100 días","tl.STARTNOW_STREAK_7":"Racha START NOW ×7","tl.STARTNOW_STREAK_30":"Racha START NOW ×30","tl.STARTNOW_STREAK_100":"Racha START NOW ×100","tl.ACHIEVEMENT_BONUS":"Logro","tl.PERFECT_DAY":"Día perfecto","tl.SKILL_UNLOCKED":"Habilidad desbloqueada",
+    "tl.TASK_COMPLETED":"Tarea completada","tl.HABIT_MIN_REACHED":"Hábito (mínimo)","tl.HABIT_TARGET_REACHED":"Hábito (objetivo)","tl.LEARNING_COMPLETED":"Sesión de aprendizaje","tl.GOAL_COMPLETED":"Objetivo completado","tl.PROJECT_COMPLETED":"Proyecto completado","tl.FOCUS_SESSION":"Sesión de concentración","tl.FOCUS_COMBO_DAY":"Combo de foco (3 sesiones)","tl.ENERGY_LOG":"Registro de energía","tl.REVIEW_DAILY":"Revisión diaria","tl.REVIEW_WEEKLY":"Revisión semanal","tl.REVIEW_MONTHLY":"Revisión mensual","tl.STREAK_7":"Racha 7 días","tl.STREAK_30":"Racha 30 días","tl.STREAK_100":"Racha 100 días","tl.STARTNOW_STREAK_7":"Racha START NOW ×7","tl.STARTNOW_STREAK_30":"Racha START NOW ×30","tl.STARTNOW_STREAK_100":"Racha START NOW ×100","tl.ACHIEVEMENT_BONUS":"Logro","tl.PERFECT_DAY":"Día perfecto","tl.SKILL_UNLOCKED":"Habilidad desbloqueada","tl.MISSION_REWARD":"Misión reclamada","tl.CHALLENGE_DONE":"Desafío completado","tl.MISSION_DONE":"Misión diaria completada","tl.CHALLENGE_WEEKLY":"Desafío semanal","tl.CHALLENGE_MONTHLY":"Desafío mensual","tl.CHALLENGE_BOSS":"Desafío jefe",
     "nav.analysis":"Análisis",
     "analysis.title":"Análisis","analysis.sub":"Tus patrones, calculados en tu dispositivo",
     "analysis.clock":"Tu reloj interno","analysis.clockInsight":"Tus mejores minutos de concentración salen por la {f}: el {p}% de tu foco. Planifica ahí las sesiones importantes.","analysis.clockEmpty":"Necesitas al menos 3 sesiones de foco para ver tu patrón horario.",
@@ -3958,6 +4102,19 @@ const I18N = {
     "progress.learnMin":"Study min","progress.projectsDone":"Projects","progress.achievements":"Achievements","progress.titles":"Titles",
     "progress.changeAvatar":"Change avatar","progress.removeAvatar":"Remove","progress.avatarTooBig":"Image is too large (max 2 MB)","progress.avatarSaved":"Avatar updated","progress.avatarRemoved":"Avatar removed",
     "progress.missions":"Missions","missions.daily":"Daily","missions.weekly":"Weekly","missions.claim":"Claim","missions.claimed":"Claimed","missions.resetInfo":"They renew themselves every day/week",
+    // Daily missions v2 (v7)
+    "dm.title":"Today's missions","dm.empty":"No missions yet: they generate when you open the app.","dm.complete":"Complete","dm.abandon":"Abandon","dm.completed":"Completed","dm.abandoned":"Abandoned",
+    "dm.abandonToast":"Mission abandoned. Here is a replacement.","dm.abandonNoRep":"Mission abandoned. No more replacements today.","dm.completeToast":"Mission completed","dm.confirmAbandon":"Abandon this mission? You lose no XP, but it will be recorded.",
+    "dm.difficulty":"Difficulty","dm.minutes":"min","dm.statsTitle":"Missions by category · 30 days","dm.statsEmpty":"Complete missions to see your distribution",
+    // Quotes: favorites and questions (v7)
+    "quote.fav":"Save as favorite","quote.unfav":"Remove from favorites","quote.question":"Reflection question","quote.reflect":"Reflect in journal",
+    "quote.cat.direct":"Direct","quote.cat.reflect":"Reflective","quote.cat.direct_long":"Direct","quote.cat.reflect_long":"Reflective",
+    "qfav.title":"Saved quotes","qfav.empty":"Tap the heart on a quote to save it here.",
+    // Extended challenges (v7)
+    "ext.weekly":"Weekly challenge","ext.monthly":"Monthly challenge","ext.boss":"Boss challenge","ext.accept":"Accept","ext.claim":"Claim","ext.claimed":"Claimed",
+    "ext.active":"Active","ext.pending":"Not accepted","ext.reward":"Reward","ext.noReward":"Claim when you meet the target","ext.accepted":"Challenge accepted! Go get it.","ext.bossTag":"BOSS",
+    // Settings (v7)
+    "settings.missionsCfg":"Daily missions","settings.availMin":"Daily available time","settings.availMinHint":"Minutes you can dedicate to missions: 3 to 5 are generated based on this time and your energy.",
     "challenges.title":"Challenges","challenges.sub":"Step out of your comfort zone, one day at a time","challenges.history":"History",
     "knowledge.title":"Knowledge","knowledge.sub":"Your second mind: notes, ideas and links","knowledge.formTitle":"New note","knowledge.titleField":"Title","knowledge.contentField":"Content","knowledge.tagsField":"Tags (comma separated)","knowledge.urlField":"URL (optional)",
     "finance.title":"Finance","finance.sub":"Your income and expenses at a glance","finance.formTitle":"Transaction","finance.type":"Type","finance.expense":"Expense","finance.income":"Income","finance.amount":"Amount","finance.category":"Category","finance.note":"Note (optional)","finance.recent":"Recent transactions","finance.add":"+ Add",
@@ -4000,7 +4157,7 @@ const I18N = {
     "attr.concentracion":"Focus",
     "skills.title":"Skill tree","skills.hint":"Points grow with your real activity: focus, study and active days","skills.pts":"pts","skills.unlocked":"Skill unlocked","skills.reqLevel":"Level {n}","skills.reqSkill":"Requires {s}","skills.branch.concentracion":"Focus","skills.branch.sabiduria":"Wisdom","skills.branch.constancia":"Consistency",
     "timeline.title":"Timeline","timeline.empty":"Your story begins with your first action","timeline.emptyMonth":"No activity this month",
-    "tl.TASK_COMPLETED":"Task completed","tl.HABIT_MIN_REACHED":"Habit (minimum)","tl.HABIT_TARGET_REACHED":"Habit (target)","tl.LEARNING_COMPLETED":"Learning session","tl.GOAL_COMPLETED":"Goal completed","tl.PROJECT_COMPLETED":"Project completed","tl.FOCUS_SESSION":"Focus session","tl.FOCUS_COMBO_DAY":"Focus combo (3 sessions)","tl.ENERGY_LOG":"Energy check-in","tl.REVIEW_DAILY":"Daily review","tl.REVIEW_WEEKLY":"Weekly review","tl.REVIEW_MONTHLY":"Monthly review","tl.STREAK_7":"7-day streak","tl.STREAK_30":"30-day streak","tl.STREAK_100":"100-day streak","tl.STARTNOW_STREAK_7":"START NOW streak ×7","tl.STARTNOW_STREAK_30":"START NOW streak ×30","tl.STARTNOW_STREAK_100":"START NOW streak ×100","tl.ACHIEVEMENT_BONUS":"Achievement","tl.PERFECT_DAY":"Perfect day","tl.SKILL_UNLOCKED":"Skill unlocked",
+    "tl.TASK_COMPLETED":"Task completed","tl.HABIT_MIN_REACHED":"Habit (minimum)","tl.HABIT_TARGET_REACHED":"Habit (target)","tl.LEARNING_COMPLETED":"Learning session","tl.GOAL_COMPLETED":"Goal completed","tl.PROJECT_COMPLETED":"Project completed","tl.FOCUS_SESSION":"Focus session","tl.FOCUS_COMBO_DAY":"Focus combo (3 sessions)","tl.ENERGY_LOG":"Energy check-in","tl.REVIEW_DAILY":"Daily review","tl.REVIEW_WEEKLY":"Weekly review","tl.REVIEW_MONTHLY":"Monthly review","tl.STREAK_7":"7-day streak","tl.STREAK_30":"30-day streak","tl.STREAK_100":"100-day streak","tl.STARTNOW_STREAK_7":"START NOW streak ×7","tl.STARTNOW_STREAK_30":"START NOW streak ×30","tl.STARTNOW_STREAK_100":"START NOW streak ×100","tl.ACHIEVEMENT_BONUS":"Achievement","tl.PERFECT_DAY":"Perfect day","tl.SKILL_UNLOCKED":"Skill unlocked","tl.MISSION_REWARD":"Mission claimed","tl.CHALLENGE_DONE":"Challenge completed","tl.MISSION_DONE":"Daily mission completed","tl.CHALLENGE_WEEKLY":"Weekly challenge","tl.CHALLENGE_MONTHLY":"Monthly challenge","tl.CHALLENGE_BOSS":"Boss challenge",
     "nav.analysis":"Analysis",
     "analysis.title":"Analysis","analysis.sub":"Your patterns, computed on your device",
     "analysis.clock":"Your inner clock","analysis.clockInsight":"Your best focus minutes come in the {f}: {p}% of your focus. Schedule your important sessions there.","analysis.clockEmpty":"You need at least 3 focus sessions to see your time-of-day pattern.",
@@ -4093,6 +4250,11 @@ const GAME_CONFIG = {
     STARTNOW_STREAK_7: 15,
     STARTNOW_STREAK_30: 50,
     STARTNOW_STREAK_100: 150,
+    // Misiones v2 (v7) — misiones diarias por dificultad 1-5 y desafíos extendidos
+    MISSION_D1: 20, MISSION_D2: 35, MISSION_D3: 50, MISSION_D4: 65, MISSION_D5: 80,
+    CHALLENGE_WEEKLY: 150,
+    CHALLENGE_MONTHLY: 300,
+    CHALLENGE_BOSS: 400,
   },
   // Fase 2 — fórmulas calibradas como parámetros (no constantes dispersas).
   // Energía × XP: regla de producto que NUNCA penaliza: con energía alta (4-5)
@@ -4210,6 +4372,9 @@ const STORE_KEY = "lifeos.v2";   // versión 2: con gamificación
    13 Personaje ........... CharacterStateManager/Evolution/Effects/Renderer,
                             fachada CharacterController
    14 Misiones ............. Missions.ensure / active / claim
+   14b Misiones diarias v2 . DailyMissions.ensure / active / complete / abandon /
+                            statsByCategory (motor de selección determinista)
+   14c Ext. de desafíos .... ExtChallenges.info / accept / claim (semanal/mensual/jefe)
    15 Desafíos ............. Challenges.daily / reroll / complete / skip
    16 Páginas (UI) ........ renderToday, renderGoals, renderSettings, ...
    17 Asistente ........... generateInsights, answerQuestion
@@ -4239,10 +4404,17 @@ const defaultGameSettings = {
   showXp: true,
   showStats: true,
   showQuote: true,
-  quoteCats: { anime: true, philosopher: true, original: true },
+  quoteCats: { anime: true, philosopher: true, original: true, direct: true, reflect: true },
   quoteDate: "",        // fecha (YYYY-MM-DD, tz Madrid) de la frase diaria actual
   quoteIdx: 0,          // índice del día dentro de la lista filtrada
   quoteShufflePool: [], // lista de índices para el modo "otra frase"
+  // ---- Misiones v2 (v7): estado de juego sincronizable como JSON (profiles.game_settings) ----
+  availableMinutes: 45,     // presupuesto diario estimado para misiones (3-5 según este tiempo)
+  dailyMissions: null,      // { key, items:[{slot,tid,cat,diff,min,st,xpTs,ts}], attempts:{slot:n} } — solo hoy
+  dailyMissionLog: [],      // [{d,tid,cat,diff,st}] — últimos 90 días (no-repetición y estadísticas)
+  extChallenges: {},        // { week:{key,tid,st,ts}, month:{...}, boss:{...} } — desafíos extendidos
+  quoteFavorites: [],       // ids de frases guardadas como favoritas
+  quoteLog: [],             // ids de las frases diarias mostradas (últimas 30)
 };
 
 /* ============================================================
@@ -4376,7 +4548,714 @@ const QUOTES = [
         author:"LifeOS"},
     en:{text:"Consistency beats intensity, because consistency builds identity and identity builds destiny.",
         author:"LifeOS"} },
+
+  // ---------- ANIME (ampliación v7) ----------
+  { id:"qa_9", cat:"anime", author:"Estilo anime", q:{es:"¿Qué excusa tuya se disfraza de límite físico?", en:"Which of your excuses disguises itself as a physical limit?"},
+    es:{text:"El límite que ves no está en tu cuerpo. Está en la excusa que repites.",
+        author:"Espíritu de batalla"},
+    en:{text:"The limit you see isn't in your body. It's in the excuse you keep repeating.",
+        author:"Battle spirit"} },
+  { id:"qa_10", cat:"anime", author:"Estilo anime", q:{es:"¿Qué haces cuando nadie te ve? Esa es tu verdad.", en:"What do you do when nobody watches? That is your truth."},
+    es:{text:"Entrena cuando nadie te vea. Así, cuando el mundo mire, no habrá sorpresa.",
+        author:"Espíritu de batalla"},
+    en:{text:"Train when nobody is watching. That way, when the world watches, there will be no surprise.",
+        author:"Battle spirit"} },
+  { id:"qa_11", cat:"anime", author:"Estilo anime", q:{es:"¿Cuántas veces te has levantado hoy?", en:"How many times have you gotten up today?"},
+    es:{text:"Un verdadero guerrero pierde cien veces y se levanta ciento una.",
+        author:"Espíritu de batalla"},
+    en:{text:"A true warrior loses a hundred times and rises a hundred and one.",
+        author:"Battle spirit"} },
+  { id:"qa_12", cat:"anime", author:"Estilo anime", q:{es:"¿En qué campo te estás escondiendo esperando sentirte listo?", en:"On which field are you hiding while waiting to feel ready?"},
+    es:{text:"No esperes a sentirte listo. Los héroes se forjan en el campo, no en la cama.",
+        author:"Espíritu de batalla"},
+    en:{text:"Don't wait to feel ready. Heroes are forged on the field, not in bed.",
+        author:"Battle spirit"} },
+  { id:"qa_13", cat:"anime", author:"Estilo anime", q:{es:"¿Qué versión de ti ganó ayer y cuál se presentará hoy?", en:"Which version of you won yesterday, and which one shows up today?"},
+    es:{text:"Tu rival de ayer eres tú. Vence a ese rival hoy.",
+        author:"Espíritu de batalla"},
+    en:{text:"Your rival from yesterday is you. Beat that rival today.",
+        author:"Battle spirit"} },
+  { id:"qa_14", cat:"anime", author:"Estilo anime", q:{es:"¿Qué lección cara pagaste y aún no has usado?", en:"Which expensive lesson have you paid for but never used?"},
+    es:{text:"Cada cicatriz es una clase que pagaste cara. Aprovéchala.",
+        author:"Espíritu de batalla"},
+    en:{text:"Every scar is a class you paid dearly for. Make it count.",
+        author:"Battle spirit"} },
+  { id:"qa_15", cat:"anime", author:"Estilo anime", q:{es:"¿Qué talento tuyo se está convirtiendo en nostalgia?", en:"Which of your talents is turning into nostalgia?"},
+    es:{text:"El talento que no se entrena se convierte en la historia de lo que pudiste ser.",
+        author:"Espíritu de batalla"},
+    en:{text:"Untrained talent becomes the story of what you could have been.",
+        author:"Battle spirit"} },
+  { id:"qa_16", cat:"anime", author:"Estilo anime", q:{es:"¿Qué parte de tu cuerpo ya dijo 'no' y la ignoraste con éxito?", en:"Which part of your body already said 'no' and you successfully ignored it?"},
+    es:{text:"Cuando las piernas digan que no, decide con el corazón.",
+        author:"Espíritu de batalla"},
+    en:{text:"When your legs say no, decide with your heart.",
+        author:"Battle spirit"} },
+  { id:"qa_17", cat:"anime", author:"Estilo anime", q:{es:"¿Quién se rió de tu obsesión? Recuérdalo cuando te pida consejo.", en:"Who laughed at your obsession? Remember it when they ask you for advice."},
+    es:{text:"Los que ríen de tu obsesión hoy pedirán tu rutina mañana.",
+        author:"Espíritu de batalla"},
+    en:{text:"Those who laugh at your obsession today will ask for your routine tomorrow.",
+        author:"Battle spirit"} },
+  { id:"qa_18", cat:"anime", author:"Estilo anime", q:{es:"¿Qué kilómetros invisibles llevas acumulados? ¿Y cuáles evitas?", en:"How many invisible kilometers have you racked up? And which ones are you avoiding?"},
+    es:{text:"No hay atajos al poder verdadero. Solo kilómetros de esfuerzo invisible.",
+        author:"Espíritu de batalla"},
+    en:{text:"There are no shortcuts to true power. Only kilometers of invisible effort.",
+        author:"Battle spirit"} },
+  { id:"qa_19", cat:"anime", author:"Estilo anime", q:{es:"¿Tu persistencia asusta o solo molesta?", en:"Does your persistence scare people, or just annoy them?"},
+    es:{text:"Sé el tipo de persistencia que da miedo ver.",
+        author:"Espíritu de batalla"},
+    en:{text:"Be the kind of persistence that is scary to watch.",
+        author:"Battle spirit"} },
+  { id:"qa_20", cat:"anime", author:"Estilo anime", q:{es:"¿Qué fricción estás evitando que te habría afilado?", en:"What friction are you avoiding that would have sharpened you?"},
+    es:{text:"La espada se afila con fricción; el carácter, con días difíciles.",
+        author:"Espíritu de batalla"},
+    en:{text:"A sword is sharpened by friction; character, by hard days.",
+        author:"Battle spirit"} },
+
+  // ---------- FILÓSOFOS (ampliación v7, dominio público) ----------
+  { id:"qp_9", cat:"philosopher", author:"Marco Aurelio", q:{es:"¿Qué obstáculo de hoy puedes convertir en camino?", en:"Which of today's obstacles can you turn into the way?"},
+    es:{text:"El impedimento de la acción avanza la acción. Lo que se interpone en el camino se convierte en el camino.",
+        author:"Marco Aurelio"},
+    en:{text:"The impediment to action advances action. What stands in the way becomes the way.",
+        author:"Marcus Aurelius"} },
+  { id:"qp_10", cat:"philosopher", author:"Marco Aurelio", q:{es:"¿Cuánto de tu mal humor es elección y no circunstancia?", en:"How much of your bad mood is choice rather than circumstance?"},
+    es:{text:"Cada mañana piensa: encontraré gente entrometida, ingrata y arrogante. Y nada de eso podrá dañarme.",
+        author:"Marco Aurelio"},
+    en:{text:"Every morning think: I shall meet intrusive, ungrateful and arrogant people. And none of it will be able to harm me.",
+        author:"Marcus Aurelius"} },
+  { id:"qp_11", cat:"philosopher", author:"Marco Aurelio", q:{es:"¿Dejas de discutir cómo ser bueno para empezar a serlo?", en:"Will you stop debating how to be good and start being it?"},
+    es:{text:"Deja de debatir sobre cómo debe ser un buen hombre. Sé uno.",
+        author:"Marco Aurelio"},
+    en:{text:"Stop debating about what a good man is. Be one.",
+        author:"Marcus Aurelius"} },
+  { id:"qp_12", cat:"philosopher", author:"Séneca", q:{es:"¿Qué le enseñarías a tu tiempo para que dejara de perderte?", en:"What would you teach your time so it stops losing you?"},
+    es:{text:"La vida es larga si sabes usarla.",
+        author:"Séneca"},
+    en:{text:"Life is long if you know how to use it.",
+        author:"Seneca"} },
+  { id:"qp_13", cat:"philosopher", author:"Séneca", q:{es:"¿Vives el día o solo lo cruzas?", en:"Do you live the day or merely cross it?"},
+    es:{text:"Comienza al instante a vivir, y cuenta cada día como una vida aparte.",
+        author:"Séneca"},
+    en:{text:"Begin at once to live, and count each day as a separate life.",
+        author:"Seneca"} },
+  { id:"qp_14", cat:"philosopher", author:"Séneca", q:{es:"¿Qué viento te falta o qué puerto no has elegido?", en:"Which wind are you missing, or which port have you failed to choose?"},
+    es:{text:"No hay viento favorable para el navegante que no sabe a qué puerto se dirige.",
+        author:"Séneca"},
+    en:{text:"No wind favors the sailor who does not know to which port he is heading.",
+        author:"Seneca"} },
+  { id:"qp_15", cat:"philosopher", author:"Séneca", q:{es:"¿Qué le temes tanto que te hace vivir menos?", en:"What do you fear so much that it makes you live less?"},
+    es:{text:"El que teme la muerte nunca hará nada digno de un vivo.",
+        author:"Séneca"},
+    en:{text:"He who fears death will never do anything worthy of a living man.",
+        author:"Seneca"} },
+  { id:"qp_16", cat:"philosopher", author:"Séneca", q:{es:"¿Cuánto es suficiente para ti? Ponle número.", en:"How much is enough for you? Give it a number."},
+    es:{text:"No es pobre el que tiene poco, sino el que desea más.",
+        author:"Séneca"},
+    en:{text:"It is not the man who has too little who is poor, but the one who craves more.",
+        author:"Seneca"} },
+  { id:"qp_17", cat:"philosopher", author:"Epicteto", q:{es:"¿Quién has decidido ser? ¿Y tus actos de hoy lo saben?", en:"Who have you decided to be? Do your actions today know it?"},
+    es:{text:"Primero decide quién eres y qué debes hacer; después hazlo.",
+        author:"Epicteto"},
+    en:{text:"First decide who you are and what you must do; then do it.",
+        author:"Epictetus"} },
+  { id:"qp_18", cat:"philosopher", author:"Epicteto", q:{es:"¿A quién obedeces más: a tus deseos o a tus principios?", en:"Whom do you obey more: your desires or your principles?"},
+    es:{text:"Ningún hombre es libre si no es dueño de sí mismo.",
+        author:"Epicteto"},
+    en:{text:"No man is free who is not master of himself.",
+        author:"Epictetus"} },
+  { id:"qp_19", cat:"philosopher", author:"Epicteto", q:{es:"¿Para qué has venido equipado y no lo usas?", en:"What were you equipped for that you never use?"},
+    es:{text:"Puedes ser educado solo si sabes que eres libre para elegir.",
+        author:"Epicteto"},
+    en:{text:"Only the educated are free, knowing that they may choose.",
+        author:"Epictetus"} },
+  { id:"qp_20", cat:"philosopher", author:"Epicteto", q:{es:"¿Qué juzgas tan seguido que te roba la paz?", en:"What do you judge so often that it steals your peace?"},
+    es:{text:"No son las cosas las que perturban, sino los juicios sobre las cosas.",
+        author:"Epicteto"},
+    en:{text:"It is not things that disturb us, but our judgments about things.",
+        author:"Epictetus"} },
+  { id:"qp_21", cat:"philosopher", author:"Confucio", q:{es:"¿Qué piedra pequeña puedes mover hoy de tu montaña?", en:"Which small stone of your mountain can you move today?"},
+    es:{text:"El hombre que mueve una montaña empieza por llevar piedras pequeñas.",
+        author:"Confucio"},
+    en:{text:"The man who moves a mountain begins by carrying away small stones.",
+        author:"Confucius"} },
+  { id:"qp_22", cat:"philosopher", author:"Confucio", q:{es:"¿Dónde caíste y no te levantaste todavía?", en:"Where did you fall and never get up again?"},
+    es:{text:"Caer no es fracasar; fracasar es quedarse donde se cayó.",
+        author:"Confucio"},
+    en:{text:"Our greatest glory is not in never falling, but in rising every time we fall.",
+        author:"Confucius"} },
+  { id:"qp_23", cat:"philosopher", author:"Lao Tse", q:{es:"¿Qué primer paso llevas meses posponiendo?", en:"Which first step have you been postponing for months?"},
+    es:{text:"Un viaje de mil leguas comienza con un paso.",
+        author:"Lao Tse"},
+    en:{text:"A journey of a thousand miles begins with a single step.",
+        author:"Lao Tzu"} },
+  { id:"qp_24", cat:"philosopher", author:"Lao Tse", q:{es:"¿Sobre quién tienes poder y no lo practicas: los demás o tú?", en:"Over whom do you hold power but never practice it: others or yourself?"},
+    es:{text:"El que domina a otros es fuerte; el que se domina a sí mismo es poderoso.",
+        author:"Lao Tse"},
+    en:{text:"He who conquers others is strong; he who conquers himself is mighty.",
+        author:"Lao Tzu"} },
+  { id:"qp_25", cat:"philosopher", author:"Heráclito", q:{es:"¿Qué ya cambió en ti y tú aún no lo notaste?", en:"What has already changed in you that you haven't noticed yet?"},
+    es:{text:"Nadie se baña dos veces en el mismo río, ni se encuentra dos veces con la misma persona.",
+        author:"Heráclito"},
+    en:{text:"No man ever steps in the same river twice, for it is not the same river and he is not the same man.",
+        author:"Heraclitus"} },
+  { id:"qp_26", cat:"philosopher", author:"Heráclito", q:{es:"¿Tu destino o tu carácter: cuál está ganando?", en:"Your fate or your character: which one is winning?"},
+    es:{text:"El carácter es el destino.",
+        author:"Heráclito"},
+    en:{text:"Character is destiny.",
+        author:"Heraclitus"} },
+  { id:"qp_27", cat:"philosopher", author:"Sócrates", q:{es:"¿Qué parte de tu vida pasa sin examen? Sé concreto.", en:"Which part of your life goes unexamined? Be specific."},
+    es:{text:"Una vida sin examen no merece ser vivida por el hombre.",
+        author:"Sócrates"},
+    en:{text:"The unexamined life is not worth living for a human being.",
+        author:"Socrates"} },
+  { id:"qp_28", cat:"philosopher", author:"Platón", q:{es:"¿Qué obra tuya sigue sin empezar por no empezar el principio?", en:"Which work of yours stays unstarted because you never begin the beginning?"},
+    es:{text:"El comienzo es la parte más importante de toda obra.",
+        author:"Platón"},
+    en:{text:"The beginning is the most important part of any work.",
+        author:"Plato"} },
+  { id:"qp_29", cat:"philosopher", author:"Aristóteles", q:{es:"¿Qué harías mejor si lo hicieras una vez más, con atención?", en:"What would you do better if you did it once more, with attention?"},
+    es:{text:"Las cosas que debemos aprender antes de hacerlas, las aprendemos haciéndolas.",
+        author:"Aristóteles"},
+    en:{text:"For the things we have to learn before we can do them, we learn by doing them.",
+        author:"Aristotle"} },
+  { id:"qp_30", cat:"philosopher", author:"Aristóteles", q:{es:"¿Dónde va tu energía mental cuando no la diriges?", en:"Where does your mental energy go when you don't direct it?"},
+    es:{text:"La energía de la mente es la esencia de la vida.",
+        author:"Aristóteles"},
+    en:{text:"The energy of the mind is the essence of life.",
+        author:"Aristotle"} },
+  { id:"qp_31", cat:"philosopher", author:"Nietzsche", q:{es:"¿Con qué monstruo peleas y en qué te está pareciendo a él?", en:"Which monster do you fight, and how are you starting to resemble it?"},
+    es:{text:"El que lucha con monstruos debe procurar no convertirse en monstruo.",
+        author:"Nietzsche"},
+    en:{text:"He who fights with monsters should see to it that he does not become a monster.",
+        author:"Nietzsche"} },
+  { id:"qp_32", cat:"philosopher", author:"Nietzsche", q:{es:"¿Qué dificultad reciente te dejó más fuerte y no la has agradecido?", en:"Which recent hardship left you stronger, and you haven't thanked it yet?"},
+    es:{text:"Lo que no me mata, me hace más fuerte.",
+        author:"Nietzsche"},
+    en:{text:"What does not kill me makes me stronger.",
+        author:"Nietzsche"} },
+  { id:"qp_33", cat:"philosopher", author:"Nietzsche", q:{es:"¿Cuál es tu porqué? Escríbelo en una sola frase.", en:"What is your why? Write it in a single sentence."},
+    es:{text:"Quien tiene un porqué para vivir, soportará casi cualquier cómo.",
+        author:"Nietzsche"},
+    en:{text:"He who has a why to live can bear almost any how.",
+        author:"Nietzsche"} },
+  { id:"qp_34", cat:"philosopher", author:"Schopenhauer", q:{es:"¿Qué objetivo tuyo nadie más puede ni siquiera ver?", en:"Which goal of yours can nobody else even see?"},
+    es:{text:"El talento alcanza una meta que nadie más puede alcanzar; el genio, una meta que nadie más puede ver.",
+        author:"Schopenhauer"},
+    en:{text:"Talent hits a target no one else can hit; genius hits a target no one else can see.",
+        author:"Schopenhauer"} },
+  { id:"qp_35", cat:"philosopher", author:"Kant", q:{es:"¿Qué esperas hoy? Sin esperanza no hay mañana.", en:"What are you hoping for today? Without hope there is no tomorrow."},
+    es:{text:"Regla para la felicidad: algo que hacer, alguien que amar, algo que esperar.",
+        author:"Kant"},
+    en:{text:"Rules for happiness: something to do, someone to love, something to hope for.",
+        author:"Kant"} },
+  { id:"qp_36", cat:"philosopher", author:"Goethe", q:{es:"¿Qué sabes hacer y no aplicas? Empieza por ahí.", en:"What do you know how to do but never apply? Start there."},
+    es:{text:"Saber no basta; debemos aplicar. Querer no basta; debemos hacer.",
+        author:"Goethe"},
+    en:{text:"Knowing is not enough; we must apply. Willing is not enough; we must do.",
+        author:"Goethe"} },
+  { id:"qp_37", cat:"philosopher", author:"Emerson", q:{es:"¿Qué hay dentro de ti que es mayor que tus circunstancias?", en:"What is inside you that is greater than your circumstances?"},
+    es:{text:"Lo que quedó atrás y lo que viene delante son nada comparado con lo que hay dentro de ti.",
+        author:"Emerson"},
+    en:{text:"What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+        author:"Emerson"} },
+  { id:"qp_38", cat:"philosopher", author:"Emerson", q:{es:"¿Qué temes hacer y harás hoy de todos modos?", en:"What do you fear doing, and will do today anyway?"},
+    es:{text:"Haz la cosa que temes y la muerte del miedo es segura.",
+        author:"Emerson"},
+    en:{text:"Do the thing you fear and the death of fear is certain.",
+        author:"Emerson"} },
+  { id:"qp_39", cat:"philosopher", author:"Montaigne", q:{es:"¿Qué estás retratando hoy de tu vida: el ser o el pasar?", en:"What are you portraying of your life today: the being or the passing?"},
+    es:{text:"Yo no pinto el ser, pinto el pasar.",
+        author:"Montaigne"},
+    en:{text:"I do not portray being, I portray passing.",
+        author:"Montaigne"} },
+  { id:"qp_40", cat:"philosopher", author:"Dhammapada", q:{es:"¿En qué te conviertes cuando piensas así? ¿Te gusta?", en:"What do you become when you think this way? Do you like it?"},
+    es:{text:"Somos lo que pensamos. Con los pensamientos construimos el mundo.",
+        author:"Dhammapada"},
+    en:{text:"We are what we think. With our thoughts we make the world.",
+        author:"Dhammapada"} },
+
+  // ---------- ORIGINALES (ampliación v7) ----------
+  { id:"qo_9", cat:"original", author:"LifeOS", q:{es:"¿Qué motor estás construyendo o solo buscando chispas?", en:"What engine are you building, or are you just collecting sparks?"},
+    es:{text:"La motivación te arranca; la disciplina te sostiene. Deja de buscar chispas y construye un motor.",
+        author:"LifeOS"},
+    en:{text:"Motivation gets you going; discipline keeps you going. Stop collecting sparks and build an engine.",
+        author:"LifeOS"} },
+  { id:"qo_10", cat:"original", author:"LifeOS", q:{es:"¿Qué harías si de verdad nadie viniera a salvarte?", en:"What would you do if truly nobody was coming to save you?"},
+    es:{text:"Nadie va a venir a salvarte. Y esa es la mejor noticia del día: depende de ti.",
+        author:"LifeOS"},
+    en:{text:"Nobody is coming to save you. And that is the best news of the day: it's up to you.",
+        author:"LifeOS"} },
+  { id:"qo_11", cat:"original", author:"LifeOS", q:{es:"¿Qué están escribiendo tus próximos quince minutos?", en:"What are your next fifteen minutes writing?"},
+    es:{text:"Tu futuro se está escribiendo con lo que haces en los próximos quince minutos.",
+        author:"LifeOS"},
+    en:{text:"Your future is being written with what you do in the next fifteen minutes.",
+        author:"LifeOS"} },
+  { id:"qo_12", cat:"original", author:"LifeOS", q:{es:"¿Qué dolor eliges hoy: disciplina o arrepentimiento?", en:"Which pain do you choose today: discipline or regret?"},
+    es:{text:"Hay dos dolores: el de la disciplina y el de arrepentirse. Elige el primero, duele menos tiempo.",
+        author:"LifeOS"},
+    en:{text:"There are two pains: the pain of discipline and the pain of regret. Choose the first; it hurts for less time.",
+        author:"LifeOS"} },
+  { id:"qo_13", cat:"original", author:"LifeOS", q:{es:"¿Qué estás entrenando hoy: la resistencia o la excusa?", en:"What are you training today: endurance or excuses?"},
+    es:{text:"Los días malos no se evitan: se entrenan. Hoy toca una repetición más.",
+        author:"LifeOS"},
+    en:{text:"Bad days aren't avoided: they're trained for. Today calls for one more rep.",
+        author:"LifeOS"} },
+  { id:"qo_14", cat:"original", author:"LifeOS", q:{es:"¿Qué estás ignorando que te está gobernando?", en:"What are you ignoring that is ruling you?"},
+    es:{text:"Lo que mides, mejora. Lo que ignoras, te gobierna.",
+        author:"LifeOS"},
+    en:{text:"What you measure improves. What you ignore governs you.",
+        author:"LifeOS"} },
+  { id:"qo_15", cat:"original", author:"LifeOS", q:{es:"¿Cuántos regalos de tiempo hiciste hoy a tu pantalla?", en:"How many gifts of time did you give your screen today?"},
+    es:{text:"Tu teléfono no te roba el tiempo: se lo regalas. Recupera el control.",
+        author:"LifeOS"},
+    en:{text:"Your phone doesn't steal your time: you gift it. Take back control.",
+        author:"LifeOS"} },
+  { id:"qo_16", cat:"original", author:"LifeOS", q:{es:"¿Para qué día peor estás diseñando tu sistema?", en:"Which worst day is your system being designed for?"},
+    es:{text:"Un sistema te salva cuando falla la voluntad. Diseña para tus días peores.",
+        author:"LifeOS"},
+    en:{text:"A system saves you when willpower fails. Design for your worst days.",
+        author:"LifeOS"} },
+  { id:"qo_17", cat:"original", author:"LifeOS", q:{es:"¿Qué información llevas acumulando sin usar?", en:"What information have you been hoarding without using?"},
+    es:{text:"No necesitas más información. Necesitas más ejecución.",
+        author:"LifeOS"},
+    en:{text:"You don't need more information. You need more execution.",
+        author:"LifeOS"} },
+  { id:"qo_18", cat:"original", author:"LifeOS", q:{es:"¿Qué deuda interna contraíste hoy incumpliendo tu palabra?", en:"Which internal debt did you take on today by breaking your word?"},
+    es:{text:"Cada promesa rota a ti mismo encarece la siguiente. Paga tus deudas internas.",
+        author:"LifeOS"},
+    en:{text:"Every broken promise to yourself makes the next one more expensive. Pay your internal debts.",
+        author:"LifeOS"} },
+  { id:"qo_19", cat:"original", author:"LifeOS", q:{es:"¿Qué rutina tuya es aburrida y ganadora a la vez?", en:"Which of your routines is both boring and winning?"},
+    es:{text:"La excelencia es lo aburrido repetido mil veces. Abúrrete bien y gana.",
+        author:"LifeOS"},
+    en:{text:"Excellence is the boring thing done a thousand times. Get productively bored and win.",
+        author:"LifeOS"} },
+  { id:"qo_20", cat:"original", author:"LifeOS", q:{es:"¿Para qué estás esperando estar listo si nunca lo estarás?", en:"What are you waiting to be ready for, if you never will be?"},
+    es:{text:"Empieza antes de estar listo; el listo llega tarde.",
+        author:"LifeOS"},
+    en:{text:"Start before you're ready; the ready one arrives late.",
+        author:"LifeOS"} },
+
+  // ---------- DIRECTAS · SIN EXCUSAS (v7) ----------
+  { id:"qd_1", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué trabajo tuyo esperó hoy a que otro lo hiciera?", en:"Which of your work waited today for someone else to do it?"},
+    es:{text:"Nadie trabaja por ti. Ni hoy. Mañana tampoco.",
+        author:"Voz sin excusas"},
+    en:{text:"Nobody does the work for you. Not today. Not tomorrow either.",
+        author:"No-excuses voice"} },
+  { id:"qd_2", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué dolor estás solo posponiendo con tu excusa?", en:"Which pain is your excuse merely postponing?"},
+    es:{text:"Las excusas no quitan el dolor; solo lo posponen.",
+        author:"Voz sin excusas"},
+    en:{text:"Excuses don't remove pain; they only postpone it.",
+        author:"No-excuses voice"} },
+  { id:"qd_3", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué regla tuya rompiste hoy por primera vez y cuál será la segunda?", en:"Which rule of yours did you break today for the first time, and which will be the second?"},
+    es:{text:"Deja de negociar contigo mismo. Eres el peor jefe de tu vida.",
+        author:"Voz sin excusas"},
+    en:{text:"Stop negotiating with yourself. You are the worst boss of your life.",
+        author:"No-excuses voice"} },
+  { id:"qd_4", cat:"direct", author:"Voz sin excusas", q:{es:"Cuenta los lunes que llevas 'empezando'. ¿Cuántos?", en:"Count the Mondays you've been 'starting'. How many?"},
+    es:{text:"¿Cuánto tiempo llevas empezando el lunes?",
+        author:"Voz sin excusas"},
+    en:{text:"How many Mondays have you been 'starting on'?",
+        author:"No-excuses voice"} },
+  { id:"qd_5", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué factura se paga con potencial? Ninguna. ¿Y con trabajo?", en:"Which bill gets paid with potential? None. And with work?"},
+    es:{text:"Tu potencial no paga facturas. Tu trabajo, sí.",
+        author:"Voz sin excusas"},
+    en:{text:"Your potential doesn't pay bills. Your work does.",
+        author:"No-excuses voice"} },
+  { id:"qd_6", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué momento perfecto esperas? Descríbelo: no existe.", en:"Which perfect moment are you waiting for? Describe it: it doesn't exist."},
+    es:{text:"Si esperas el momento perfecto, ya lo perdiste.",
+        author:"Voz sin excusas"},
+    en:{text:"If you wait for the perfect moment, you already lost it.",
+        author:"No-excuses voice"} },
+  { id:"qd_7", cat:"direct", author:"Voz sin excusas", q:{es:"¿Hoy estás cansado o solo incómodo? Responde honesto.", en:"Are you tired today or just uncomfortable? Answer honestly."},
+    es:{text:"El cansancio mental es real. La pereza también. Aprende a distinguirlos.",
+        author:"Voz sin excusas"},
+    en:{text:"Mental fatigue is real. Laziness is too. Learn to tell them apart.",
+        author:"No-excuses voice"} },
+  { id:"qd_8", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué no hiciste por miedo al 'qué dirán'? Hazlo hoy pequeño.", en:"What didn't you do for fear of judgment? Do a small version today."},
+    es:{text:"Nadie piensa en ti tanto como crees. Úsalo para atreverte.",
+        author:"Voz sin excusas"},
+    en:{text:"Nobody thinks about you as much as you believe. Use that to dare.",
+        author:"No-excuses voice"} },
+  { id:"qd_9", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué empezarás ahora mismo, sin ganas, para que lleguen después?", en:"What will you start right now, without desire, so desire arrives later?"},
+    es:{text:"Las ganas llegan después de empezar, no antes.",
+        author:"Voz sin excusas"},
+    en:{text:"Motivation arrives after starting, not before.",
+        author:"No-excuses voice"} },
+  { id:"qd_10", cat:"direct", author:"Voz sin excusas", q:{es:"Si hoy fuera tu único día, ¿qué harías distinto? Hazlo.", en:"If today were your only day, what would you do differently? Do it."},
+    es:{text:"Hoy no es 'solo un día'. Es el único que tienes seguro.",
+        author:"Voz sin excusas"},
+    en:{text:"Today isn't 'just another day'. It's the only one you're guaranteed.",
+        author:"No-excuses voice"} },
+  { id:"qd_11", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué decisión cómoda tomaste hoy y qué te costó?", en:"Which comfortable decision did you make today, and what did it cost you?"},
+    es:{text:"Si elegir no te cuesta nada, no estás eligiendo.",
+        author:"Voz sin excusas"},
+    en:{text:"If choosing costs you nothing, you aren't really choosing.",
+        author:"No-excuses voice"} },
+  { id:"qd_12", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué 'algún día' concreto pondrás fecha esta semana?", en:"Which 'someday' will you put an actual date on this week?"},
+    es:{text:"El 'algún día' no existe en ningún calendario.",
+        author:"Voz sin excusas"},
+    en:{text:"'Someday' doesn't exist on any calendar.",
+        author:"No-excuses voice"} },
+  { id:"qd_13", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué curso, libro o lista seguiste guardando sin ejecutar?", en:"Which course, book or list have you been hoarding without executing?"},
+    es:{text:"Deja de informarte y ejecuta.",
+        author:"Voz sin excusas"},
+    en:{text:"Stop informing yourself and execute.",
+        author:"No-excuses voice"} },
+  { id:"qd_14", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué confort compraste hoy y con qué moneda?", en:"Which comfort did you buy today, and with what currency?"},
+    es:{text:"Tu confort es el precio de tu grandeza. Págalo o quédate quieto.",
+        author:"Voz sin excusas"},
+    en:{text:"Your comfort is the price of your greatness. Pay it or stay still.",
+        author:"No-excuses voice"} },
+  { id:"qd_15", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué resultado tuyo dependió hoy del ánimo? Mal sistema.", en:"Which of your results depended on your mood today? Bad system."},
+    es:{text:"Los resultados no negocian con tu estado de ánimo.",
+        author:"Voz sin excusas"},
+    en:{text:"Results don't negotiate with your mood.",
+        author:"No-excuses voice"} },
+  { id:"qd_16", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué hiciste hoy bien sin que nadie lo viera ni lo aplaudiera?", en:"What did you do well today that nobody saw or applauded?"},
+    es:{text:"Nadie va a aplaudir tu constancia. Sé constante igual.",
+        author:"Voz sin excusas"},
+    en:{text:"Nobody will applaud your consistency. Be consistent anyway.",
+        author:"No-excuses voice"} },
+  { id:"qd_17", cat:"direct", author:"Voz sin excusas", q:{es:"¿Dónde entrenas tu 'poder'? ¿O solo lo dices?", en:"Where do you train your 'power'? Or do you just say it?"},
+    es:{text:"Querer no es poder. Querer es querer. Poder es entrenar.",
+        author:"Voz sin excusas"},
+    en:{text:"Wishing isn't being able. Wishing is wishing. Being able is training.",
+        author:"No-excuses voice"} },
+  { id:"qd_18", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué estás enfrentando hoy y qué te enseñará?", en:"What are you facing today, and what will it teach you?"},
+    es:{text:"Lo que evitas te persigue. Lo que enfrentas, te enseña.",
+        author:"Voz sin excusas"},
+    en:{text:"What you avoid chases you. What you face teaches you.",
+        author:"No-excuses voice"} },
+  { id:"qd_19", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué hicieron hoy tus días por ti? ¿Y tú por ellos?", en:"What did your days do for you today? And you for them?"},
+    es:{text:"Deja de contar tus días; haz que tus días te cuenten a ti.",
+        author:"Voz sin excusas"},
+    en:{text:"Stop counting your days; make your days count you.",
+        author:"No-excuses voice"} },
+  { id:"qd_20", cat:"direct", author:"Voz sin excusas", q:{es:"¿Tu cuerpo pide descanso o tu mente pide escapatoria? Averigua cuál.", en:"Does your body ask for rest or your mind for escape? Find out which."},
+    es:{text:"¿Estás cansado o solo incómodo? Responde honesto.",
+        author:"Voz sin excusas"},
+    en:{text:"Are you tired or just uncomfortable? Answer honestly.",
+        author:"No-excuses voice"} },
+  { id:"qd_21", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué esperas mientras el reloj sigue? Escríbelo y suéltalo.", en:"What are you waiting for while the clock keeps going? Write it down and drop it."},
+    es:{text:"El reloj no se detiene a que te motives.",
+        author:"Voz sin excusas"},
+    en:{text:"The clock doesn't stop while you get motivated.",
+        author:"No-excuses voice"} },
+  { id:"qd_22", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué palabra te diste hoy y no cumpliste? Renegóciala ya.", en:"Which word did you give yourself today and break? Renegotiate it now."},
+    es:{text:"Firmaste un compromiso contigo. Cúmplelo o despídete.",
+        author:"Voz sin excusas"},
+    en:{text:"You signed a commitment with yourself. Honor it or say goodbye.",
+        author:"No-excuses voice"} },
+  { id:"qd_23", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué talento tuyo se fue a dormir hoy por falta de acción?", en:"Which of your talents fell asleep today for lack of action?"},
+    es:{text:"El mundo está lleno de gente talentosa que no hizo nada. No te unas.",
+        author:"Voz sin excusas"},
+    en:{text:"The world is full of talented people who did nothing. Don't join them.",
+        author:"No-excuses voice"} },
+  { id:"qd_24", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué cambiaste hoy con tu decisión y no con la app?", en:"What did you change today with your decision, not with the app?"},
+    es:{text:"Ninguna app te va a cambiar. Solo la decisión de usarla bien.",
+        author:"Voz sin excusas"},
+    en:{text:"No app will change you. Only the decision to use it well.",
+        author:"No-excuses voice"} },
+  { id:"qd_25", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué importante de tu día dependió de que te apeteciera? Error.", en:"What important thing in your day depended on feeling like it? Mistake."},
+    es:{text:"Si es importante, no depende de que te apetezca.",
+        author:"Voz sin excusas"},
+    en:{text:"If it matters, it doesn't depend on you feeling like it.",
+        author:"No-excuses voice"} },
+  { id:"qd_26", cat:"direct", author:"Voz sin excusas", q:{es:"¿Cuántos minutos de scroll valieron más que tus metas? Numéralos.", en:"How many scroll minutes were worth more than your goals? Count them."},
+    es:{text:"Cada minuto de scroll es un minuto que elegiste no invertir en ti.",
+        author:"Voz sin excusas"},
+    en:{text:"Every scroll minute is a minute you chose not to invest in yourself.",
+        author:"No-excuses voice"} },
+  { id:"qd_27", cat:"direct", author:"Voz sin excusas", q:{es:"La pregunta no es si puedes. Es: ¿vas a hacerlo? ¿Cuándo?", en:"The question isn't whether you can. It's: will you? When?"},
+    es:{text:"La pregunta no es si puedes. Es si vas a hacerlo.",
+        author:"Voz sin excusas"},
+    en:{text:"The question isn't whether you can. It's whether you will.",
+        author:"No-excuses voice"} },
+  { id:"qd_28", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué estás dejando que otros entrenen por ti mientras piensas?", en:"What are you letting others train while you think?"},
+    es:{text:"Tu competencia se está entrenando mientras tú lo piensas.",
+        author:"Voz sin excusas"},
+    en:{text:"Your competition is training while you think about it.",
+        author:"No-excuses voice"} },
+  { id:"qd_29", cat:"direct", author:"Voz sin excusas", q:{es:"¿Y bien? ¿Qué harás en los próximos diez minutos?", en:"So? What will you do in the next ten minutes?"},
+    es:{text:"Deja de leer frases y ve a hacer algo.",
+        author:"Voz sin excusas"},
+    en:{text:"Stop reading quotes and go do something.",
+        author:"No-excuses voice"} },
+  { id:"qd_30", cat:"direct", author:"Voz sin excusas", q:{es:"¿De qué lado estás: el de los que 'ya lo intentarán' o el de los que lo intentan?", en:"Which side are you on: those who 'will try someday' or those trying now?"},
+    es:{text:"Los que 'ya lo intentarán' construyen el mundo de los que lo intentan ahora.",
+        author:"Voz sin excusas"},
+    en:{text:"Those who 'will try someday' build the world of those trying now.",
+        author:"No-excuses voice"} },
+  { id:"qd_31", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué hiciste hoy distinto de ayer para esperar un resultado distinto?", en:"What did you do today, different from yesterday, to expect a different result?"},
+    es:{text:"Nada cambia si hoy haces lo mismo que ayer esperando otro resultado.",
+        author:"Voz sin excusas"},
+    en:{text:"Nothing changes if today you do what you did yesterday while hoping for a different result.",
+        author:"No-excuses voice"} },
+  { id:"qd_32", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué plazo te pusiste? Si no hay fecha, no hay misión.", en:"What deadline did you set? No date, no mission."},
+    es:{text:"Ponte el plazo o ponte la excusa. Elige una.",
+        author:"Voz sin excusas"},
+    en:{text:"Set a deadline or set an excuse. Pick one.",
+        author:"No-excuses voice"} },
+  { id:"qd_33", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué culpa tuya podría ser hoy una responsabilidad más ligera?", en:"Which guilt of yours could be a lighter responsibility today?"},
+    es:{text:"La responsabilidad pesa menos que la culpa.",
+        author:"Voz sin excusas"},
+    en:{text:"Responsibility weighs less than guilt.",
+        author:"No-excuses voice"} },
+  { id:"qd_34", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué mínimo repetido está saboteando tu máximo?", en:"Which repeated minimum is sabotaging your maximum?"},
+    es:{text:"Hoy hiciste lo mínimo. ¿Otra vez?",
+        author:"Voz sin excusas"},
+    en:{text:"Today you did the bare minimum. Again?",
+        author:"No-excuses voice"} },
+  { id:"qd_35", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué decisión barata de hoy será tu deuda cara de mañana?", en:"Which cheap decision of today will be your expensive debt tomorrow?"},
+    es:{text:"Las decisiones baratas de hoy son las deudas caras de mañana.",
+        author:"Voz sin excusas"},
+    en:{text:"Today's cheap decisions are tomorrow's expensive debts.",
+        author:"No-excuses voice"} },
+  { id:"qd_36", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué harías si supieras que nadie viene a buscarte? Empieza solo.", en:"What would you do knowing nobody is coming to get you? Start alone."},
+    es:{text:"Levántate. Nadie viene.",
+        author:"Voz sin excusas"},
+    en:{text:"Get up. Nobody is coming.",
+        author:"No-excuses voice"} },
+  { id:"qd_37", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué permiso esperabas que nunca llegaría? Concédetelo.", en:"Which permission were you waiting for that was never coming? Grant it yourself."},
+    es:{text:"No necesitas permiso para empezar. Nunca lo necesitaste.",
+        author:"Voz sin excusas"},
+    en:{text:"You don't need permission to start. You never did.",
+        author:"No-excuses voice"} },
+  { id:"qd_38", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué decisión repetirás hoy para ser constante sin talento?", en:"Which decision will you repeat today to be consistent without talent?"},
+    es:{text:"Ser constante no es un talento: es una decisión repetida.",
+        author:"Voz sin excusas"},
+    en:{text:"Being consistent isn't a talent: it's a repeated decision.",
+        author:"No-excuses voice"} },
+  { id:"qd_39", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué 'ya veré' de hoy se convirtió en 'ya no'?", en:"Which of today's 'I'll see' became 'no longer'?"},
+    es:{text:"Cada 'ya veré' es un 'ya no'.",
+        author:"Voz sin excusas"},
+    en:{text:"Every 'I'll see' is a 'never'.",
+        author:"No-excuses voice"} },
+  { id:"qd_40", cat:"direct", author:"Voz sin excusas", q:{es:"¿Qué tienes a medias que podrías terminar hoy, imperfecto?", en:"What do you have half-done that you could finish today, imperfect?"},
+    es:{text:"Terminado vence a perfecto. Cada vez.",
+        author:"Voz sin excusas"},
+    en:{text:"Done beats perfect. Every time.",
+        author:"No-excuses voice"} },
+
+  // ---------- PREGUNTAS REFLEXIVAS (v7) ----------
+  { id:"qr_1", cat:"reflect", author:"Pregunta del día", q:{es:"Escríbelo sin adornos: ¿por qué lo evitas?", en:"Write it plainly: why do you avoid it?"},
+    es:{text:"¿Qué estuviste evitando hoy que sabes que es importante?",
+        author:"Pregunta del día"},
+    en:{text:"What have you been avoiding today that you know is important?",
+        author:"Question of the day"} },
+  { id:"qr_2", cat:"reflect", author:"Pregunta del día", q:{es:"Ponle nombre al juicio que temes.", en:"Name the judgment you fear."},
+    es:{text:"Si nadie te juzgara, ¿qué intentarías esta semana?",
+        author:"Pregunta del día"},
+    en:{text:"If nobody judged you, what would you try this week?",
+        author:"Question of the day"} },
+  { id:"qr_3", cat:"reflect", author:"Pregunta del día", q:{es:"Nombra una rutina que te construye y una que te mantiene.", en:"Name one routine that builds you and one that just maintains you."},
+    es:{text:"¿Tu rutina de hoy te está construyendo o solo manteniendo?",
+        author:"Pregunta del día"},
+    en:{text:"Is today's routine building you, or just maintaining you?",
+        author:"Question of the day"} },
+  { id:"qr_4", cat:"reflect", author:"Pregunta del día", q:{es:"¿De dónde la copiaste? ¿Cuándo empezó a ser tuya?", en:"Where did you copy it from? When did it become yours?"},
+    es:{text:"¿Qué excusa usas tanto que ya la crees?",
+        author:"Pregunta del día"},
+    en:{text:"Which excuse do you repeat so often that you now believe it?",
+        author:"Question of the day"} },
+  { id:"qr_5", cat:"reflect", author:"Pregunta del día", q:{es:"Descríbelo en una frase y dale fecha.", en:"Describe it in one sentence and give it a date."},
+    es:{text:"¿Qué harías si supieras que no puedes fallar?",
+        author:"Pregunta del día"},
+    en:{text:"What would you do if you knew you could not fail?",
+        author:"Question of the day"} },
+  { id:"qr_6", cat:"reflect", author:"Pregunta del día", q:{es:"Describe a esa persona: ¿se parece a ti?", en:"Describe that person: do they resemble you?"},
+    es:{text:"¿En quién estás dejando de convertirte cada día que pospones?",
+        author:"Pregunta del día"},
+    en:{text:"Who are you failing to become every day you postpone?",
+        author:"Question of the day"} },
+  { id:"qr_7", cat:"reflect", author:"Pregunta del día", q:{es:"¿Cuál fue el coste real de esa indecisión?", en:"What was the real cost of that indecision?"},
+    es:{text:"¿Qué perdiste hoy por no decidir a tiempo?",
+        author:"Pregunta del día"},
+    en:{text:"What did you lose today by not deciding in time?",
+        author:"Question of the day"} },
+  { id:"qr_8", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué te daría la energía que hoy buscas descansando?", en:"What would give you the energy you now seek by resting?"},
+    es:{text:"¿Estás descansando o escondiéndote?",
+        author:"Pregunta del día"},
+    en:{text:"Are you resting or hiding?",
+        author:"Question of the day"} },
+  { id:"qr_9", cat:"reflect", author:"Pregunta del día", q:{es:"Escribe la frase de apertura de esa conversación.", en:"Write the opening line of that conversation."},
+    es:{text:"¿Qué conversación pendiente te pesa más que la incomodidad de tenerla?",
+        author:"Pregunta del día"},
+    en:{text:"Which pending conversation weighs more than the discomfort of having it?",
+        author:"Question of the day"} },
+  { id:"qr_10", cat:"reflect", author:"Pregunta del día", q:{es:"¿Dónde estaría hoy si lo hubieras usado 30 minutos al día?", en:"Where would it be today if you had used it 30 minutes a day?"},
+    es:{text:"¿Qué habilidad tuya estás desperdiciando?",
+        author:"Pregunta del día"},
+    en:{text:"Which of your skills are you wasting?",
+        author:"Question of the day"} },
+  { id:"qr_11", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué rendimiento dio? ¿Lo repetirías la próxima semana?", en:"What return did it give? Would you repeat it next week?"},
+    es:{text:"Si tu semana fuera una inversión, ¿qué retorno dio?",
+        author:"Pregunta del día"},
+    en:{text:"If your week were an investment, what return did it give?",
+        author:"Question of the day"} },
+  { id:"qr_12", cat:"reflect", author:"Pregunta del día", q:{es:"Escríbele una frase a tu yo de 60 años. Empieza: 'Gracias por...'", en:"Write one sentence to your 60-year-old self. Start with: 'Thank you for...'"},
+    es:{text:"¿Qué te diría tu yo de 60 años sobre lo que hiciste hoy?",
+        author:"Pregunta del día"},
+    en:{text:"What would your 60-year-old self say about what you did today?",
+        author:"Question of the day"} },
+  { id:"qr_13", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué gana el miedo dirigiéndote? ¿Y tú?", en:"What does fear gain by directing you? And you?"},
+    es:{text:"¿Qué temor tuyo dirige mejor tu vida que tú?",
+        author:"Pregunta del día"},
+    en:{text:"Which of your fears runs your life better than you do?",
+        author:"Question of the day"} },
+  { id:"qr_14", cat:"reflect", author:"Pregunta del día", q:{es:"Programa una primera vez para esta semana.", en:"Schedule one first time for this week."},
+    es:{text:"¿Cuándo fue la última vez que hiciste algo por primera vez?",
+        author:"Pregunta del día"},
+    en:{text:"When was the last time you did something for the first time?",
+        author:"Question of the day"} },
+  { id:"qr_15", cat:"reflect", author:"Pregunta del día", q:{es:"Elige una y ponle fecha de fin de tolerancia.", en:"Pick one and give it an end-of-tolerance date."},
+    es:{text:"¿Qué estás tolerando que ya no merece tu tolerancia?",
+        author:"Pregunta del día"},
+    en:{text:"What are you tolerating that no longer deserves your tolerance?",
+        author:"Question of the day"} },
+  { id:"qr_16", cat:"reflect", author:"Pregunta del día", q:{es:"Escríbelo y celébralo bien esta noche.", en:"Write it down and actually celebrate it tonight."},
+    es:{text:"¿Qué logro tuyo de esta semana no celebraste?",
+        author:"Pregunta del día"},
+    en:{text:"Which achievement of yours this week did you not celebrate?",
+        author:"Question of the day"} },
+  { id:"qr_17", cat:"reflect", author:"Pregunta del día", q:{es:"¿De quién es esa voz que te lo pidió? ¿La elegiste?", en:"Whose voice asked you for it? Did you choose it?"},
+    es:{text:"¿Qué meta tuya es de verdad tuya y no herencia de otros?",
+        author:"Pregunta del día"},
+    en:{text:"Which goal of yours is truly yours and not inherited from others?",
+        author:"Question of the day"} },
+  { id:"qr_18", cat:"reflect", author:"Pregunta del día", q:{es:"¿A qué se dedica tu mejor hora? ¿Lo elegiste tú?", en:"What is your best hour spent on? Did you choose it?"},
+    es:{text:"¿En qué gastas tu mejor hora del día?",
+        author:"Pregunta del día"},
+    en:{text:"What do you spend your best hour of the day on?",
+        author:"Question of the day"} },
+  { id:"qr_19", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué editarías? ¿Y por qué no lo editas antes de que sea irremediable?", en:"What would you edit? Why not edit it before it becomes permanent?"},
+    es:{text:"¿Qué editarías de hoy si pudieras repetirlo?",
+        author:"Pregunta del día"},
+    en:{text:"What would you edit about today if you could repeat it?",
+        author:"Question of the day"} },
+  { id:"qr_20", cat:"reflect", author:"Pregunta del día", q:{es:"Escribe tres acciones concretas de esa persona.", en:"Write three concrete actions of that person."},
+    es:{text:"¿Quién quieres ser cuando nadie te mira?",
+        author:"Pregunta del día"},
+    en:{text:"Who do you want to be when nobody is watching?",
+        author:"Question of the day"} },
+  { id:"qr_21", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué evidencia tendrías que recoger para demostrar que era solo una opinión?", en:"What evidence would you need to prove it was only an opinion?"},
+    es:{text:"¿Qué límite tuyo resultó ser solo una opinión?",
+        author:"Pregunta del día"},
+    en:{text:"Which of your limits turned out to be just an opinion?",
+        author:"Question of the day"} },
+  { id:"qr_22", cat:"reflect", author:"Pregunta del día", q:{es:"¿Cómo lo compensarás esta semana?", en:"How will you make up for it this week?"},
+    es:{text:"¿Qué compromiso contigo mismo rompiste esta semana?",
+        author:"Pregunta del día"},
+    en:{text:"Which commitment to yourself did you break this week?",
+        author:"Question of the day"} },
+  { id:"qr_23", cat:"reflect", author:"Pregunta del día", q:{es:"Escríbelo en una frase. ¿Cómo lo aplicarás mañana?", en:"Write it in one sentence. How will you apply it tomorrow?"},
+    es:{text:"¿Qué aprendiste hoy que no sabías ayer?",
+        author:"Pregunta del día"},
+    en:{text:"What did you learn today that you didn't know yesterday?",
+        author:"Question of the day"} },
+  { id:"qr_24", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué hizo difícil hacerlo? ¿Cómo lo repites más barato?", en:"What made it hard? How do you repeat it cheaper?"},
+    es:{text:"¿Qué es lo más difícil que hiciste este mes?",
+        author:"Pregunta del día"},
+    en:{text:"What is the hardest thing you did this month?",
+        author:"Question of the day"} },
+  { id:"qr_25", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué parte administrarías de otra manera hoy?", en:"Which part would you manage differently today?"},
+    es:{text:"¿Estás viviendo tu vida o solo administrándola?",
+        author:"Pregunta del día"},
+    en:{text:"Are you living your life or just managing it?",
+        author:"Question of the day"} },
+  { id:"qr_26", cat:"reflect", author:"Pregunta del día", q:{es:"Haz la lista y tacha una cosa hoy.", en:"Make the list and cross one thing off today."},
+    es:{text:"¿Qué harías menos si te quisieras más?",
+        author:"Pregunta del día"},
+    en:{text:"What would you do less of if you loved yourself more?",
+        author:"Question of the day"} },
+  { id:"qr_27", cat:"reflect", author:"Pregunta del día", q:{es:"Haz la lista y añade una cosa hoy.", en:"Make the list and add one thing today."},
+    es:{text:"¿Qué harías más si te respetaras más?",
+        author:"Pregunta del día"},
+    en:{text:"What would you do more of if you respected yourself more?",
+        author:"Question of the day"} },
+  { id:"qr_28", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué porcentaje del miedo fue fundado? Numéralo.", en:"What percentage of the fear was founded? Put a number on it."},
+    es:{text:"¿Qué te dijo el miedo hoy y cuánto le creíste?",
+        author:"Pregunta del día"},
+    en:{text:"What did fear tell you today, and how much of it did you believe?",
+        author:"Question of the day"} },
+  { id:"qr_29", cat:"reflect", author:"Pregunta del día", q:{es:"Hazlo hoy en versión de diez minutos.", en:"Do it today in its ten-minute version."},
+    es:{text:"¿Qué cambio pequeño de hoy tendría el mayor efecto en un año?",
+        author:"Pregunta del día"},
+    en:{text:"Which small change today would have the biggest effect in a year?",
+        author:"Question of the day"} },
+  { id:"qr_30", cat:"reflect", author:"Pregunta del día", q:{es:"¿Con quién revisarás tu tiempo esta semana?", en:"With whom will you review your time this week?"},
+    es:{text:"¿Ante quién rindes cuentas de tu tiempo?",
+        author:"Pregunta del día"},
+    en:{text:"To whom are you accountable for your time?",
+        author:"Question of the day"} },
+  { id:"qr_31", cat:"reflect", author:"Pregunta del día", q:{es:"Ese sacrificio, ¿lo harías hoy o lo aplazarías?", en:"That sacrifice: would you do it today or postpone it?"},
+    es:{text:"¿Qué sacrificio de hoy agradecerías en cinco años?",
+        author:"Pregunta del día"},
+    en:{text:"Which of today's sacrifices would you thank yourself for in five years?",
+        author:"Question of the day"} },
+  { id:"qr_32", cat:"reflect", author:"Pregunta del día", q:{es:"Reescribe la historia en una frase que te sirva.", en:"Rewrite the story in one sentence that serves you."},
+    es:{text:"¿Qué historia te cuentas sobre por qué no puedes?",
+        author:"Pregunta del día"},
+    en:{text:"What story do you tell yourself about why you can't?",
+        author:"Question of the day"} },
+  { id:"qr_33", cat:"reflect", author:"Pregunta del día", q:{es:"Recupera una hora elegida mañana. ¿Cuál?", en:"Take back one chosen hour tomorrow. Which one?"},
+    es:{text:"¿Qué parte de tu día elegiste tú y qué parte te eligió a ti?",
+        author:"Pregunta del día"},
+    en:{text:"Which part of your day did you choose, and which part chose you?",
+        author:"Question of the day"} },
+  { id:"qr_34", cat:"reflect", author:"Pregunta del día", q:{es:"Escribe la versión sin 'qué dirán' y léela mañana.", en:"Write the version free of 'what will they say' and read it tomorrow."},
+    es:{text:"¿Qué harías si el 'qué dirán' no existiera?",
+        author:"Pregunta del día"},
+    en:{text:"What would you do if 'what will they say' didn't exist?",
+        author:"Question of the day"} },
+  { id:"qr_35", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué semilla de hoy regarás mañana sin falta?", en:"Which of today's seeds will you water tomorrow no matter what?"},
+    es:{text:"¿Qué estás sembrando hoy con tus horas?",
+        author:"Pregunta del día"},
+    en:{text:"What are you sowing today with your hours?",
+        author:"Question of the day"} },
+  { id:"qr_36", cat:"reflect", author:"Pregunta del día", q:{es:"Extrae la lección en una frase y guárdala.", en:"Extract the lesson in one sentence and keep it."},
+    es:{text:"¿Qué derrota reciente escondía una lección?",
+        author:"Pregunta del día"},
+    en:{text:"Which recent defeat was hiding a lesson?",
+        author:"Question of the day"} },
+  { id:"qr_37", cat:"reflect", author:"Pregunta del día", q:{es:"Elígela y cúmplela hoy en su versión mínima.", en:"Pick it and honor it today in its minimal version."},
+    es:{text:"¿Qué promesa pendiente contigo mismo pesa más?",
+        author:"Pregunta del día"},
+    en:{text:"Which pending promise to yourself weighs the most?",
+        author:"Question of the day"} },
+  { id:"qr_38", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué cambiarías primero: lugar, gente u horario?", en:"What would you change first: place, people or schedule?"},
+    es:{text:"¿Qué ambiente deberías cambiar para que el cambio sea posible?",
+        author:"Pregunta del día"},
+    en:{text:"Which environment should you change so change becomes possible?",
+        author:"Question of the day"} },
+  { id:"qr_39", cat:"reflect", author:"Pregunta del día", q:{es:"Dale diez minutos hoy antes de seguir oxidándose.", en:"Give it ten minutes today before it rusts further."},
+    es:{text:"¿Qué talento tuyo se está oxidando por falta de uso?",
+        author:"Pregunta del día"},
+    en:{text:"Which of your talents is rusting from lack of use?",
+        author:"Question of the day"} },
+  { id:"qr_40", cat:"reflect", author:"Pregunta del día", q:{es:"¿Qué una cosa cambiarías hoy para cambiar el año entero?", en:"What one thing would you change today to change the whole year?"},
+    es:{text:"Si hoy se repitiera 365 veces, ¿dónde acabarías?",
+        author:"Pregunta del día"},
+    en:{text:"If today repeated 365 times, where would you end up?",
+        author:"Question of the day"} },
 ];
+
+// Ids estables para las frases originales (índice fijo: solo se añade al final)
+QUOTES.forEach((q, i) => { if (!q.id) q.id = "q" + i; });
+// Pregunta de reflexión por defecto para frases que no traen una propia
+const QUOTE_DEFAULT_Q = {
+  anime:      { es:"¿Qué haría hoy tu yo del futuro que tu yo actual evita?", en:"What would your future self do today that your current self avoids?" },
+  philosopher:{ es:"¿Qué significa esta frase para tu semana, en una frase?", en:"What does this quote mean for your week, in one sentence?" },
+  original:   { es:"¿Qué acción concreta de hoy responde a esta frase?", en:"Which concrete action of today answers this quote?" },
+  direct:     { es:"¿Qué excusa tuya se activó al leer esto?", en:"Which of your excuses fired up as you read this?" },
+  reflect:    { es:"Escribe tu respuesta sin editarla.", en:"Write your answer without editing it." },
+};
+function quoteQuestion(q) {
+  const L = (state.profile && state.profile.locale === "es") ? "es" : "en";
+  if (q && q.q && q.q[L]) return q.q[L];
+  const d = QUOTE_DEFAULT_Q[q && q.cat];
+  return d ? d[L] : "";
+}
 
 // Hash determinista de string -> entero (djb2)
 function hashStr(s) {
@@ -4393,6 +5272,8 @@ function quotePool() {
 }
 
 // Frase del día (determinista por fecha Madrid). Devuelve {quote, idx}
+// v7: la frase principal evita repetirse durante 30 días cuando el pool
+// activo tiene alternativas suficientes (ventana adaptativa).
 function quoteOfDay() {
   const pool = quotePool();
   const dateKey = todayStr(state.profile.timezone);
@@ -4406,9 +5287,21 @@ function quoteOfDay() {
       const j = seed % (i + 1);
       [order[i], order[j]] = [order[j], order[i]];
     }
+    // v7: priorizar frases fuera de la ventana de no-repetición (30 días).
+    // Si casi todas están en la ventana, se relaja automáticamente.
+    const log = Array.isArray(state.gameSettings.quoteLog) ? state.gameSettings.quoteLog : [];
+    const fresh = order.filter(i => !log.includes(QUOTES[i].id));
+    const final = (fresh.length >= Math.min(3, order.length))
+      ? fresh.concat(order.filter(i => !fresh.includes(i)))
+      : order;
     state.gameSettings.quoteDate = dateKey;
-    state.gameSettings.quoteShufflePool = order;
+    state.gameSettings.quoteShufflePool = final;
     state.gameSettings.quoteIdx = 0;
+    // registrar la frase principal del día (máximo 30 ids)
+    const mainId = QUOTES[final[0]].id;
+    if (mainId != null && !log.includes(mainId)) {
+      state.gameSettings.quoteLog = log.concat([mainId]).slice(-30);
+    }
     saveState();
   }
   const order = state.gameSettings.quoteShufflePool;
@@ -4438,6 +5331,28 @@ function renderQuote() {
   const tagEl = document.getElementById("quote-tag");
   tagEl.textContent = t("quote.cat." + quote.cat);
   tagEl.className = "quote-tag " + quote.cat;
+  // v7: botón de favorita (estado ♥/♡)
+  const favBtn = document.getElementById("quote-fav");
+  if (favBtn) {
+    const isFav = (state.gameSettings.quoteFavorites || []).includes(quote.id);
+    favBtn.textContent = isFav ? "♥" : "♡";
+    favBtn.classList.toggle("quote-fav", isFav);
+    favBtn.title = isFav ? t("quote.unfav") : t("quote.fav");
+  }
+  // v7: pregunta de reflexión asociada + acceso directo al diario
+  const qEl = document.getElementById("quote-question");
+  if (qEl) {
+    const qq = quoteQuestion(quote);
+    if (qq) {
+      qEl.style.display = "";
+      qEl.innerHTML = `<b>${t("quote.question")}:</b> ${escapeHtml(qq)} <button class="q-reflect" id="quote-reflect">✍️ ${t("quote.reflect")}</button>`;
+      const rb = document.getElementById("quote-reflect");
+      if (rb) rb.onclick = () => openJournalForm(null, qq);
+    } else {
+      qEl.style.display = "none";
+      qEl.innerHTML = "";
+    }
+  }
 }
 /* ============================================================
    MÓDULO 08 · MIGRACIONES DE ESQUEMA (Fase 0)
@@ -4449,7 +5364,7 @@ function renderQuote() {
    las constantes (TDZ) deben estar inicializadas cuando loadState llame a
    migrateState, o el catch de loadState devolvería un estado vacío.
    ============================================================ */
-const SCHEMA_VERSION = 6; // v6 = Fase 5: agente (agent_actions + decisions)
+const SCHEMA_VERSION = 7; // v7 = Misiones v2 (diarias 3-5 + desafíos extendidos + frases)
 const MIGRATIONS = {
   // Fase 1 — vida diaria: concentración, energía y revisiones.
   2: (s) => {
@@ -4506,6 +5421,21 @@ const MIGRATIONS = {
     if (!Array.isArray(s.decisions)) s.decisions = [];
     if (s.ai && typeof s.ai.actions !== "boolean") s.ai.actions = false;
   },
+  // Misiones v2 — estado de misiones diarias (3-5), desafíos extendidos
+  // (semanal/mensual/jefe) y frases ampliadas. Migración aditiva pura:
+  // solo crea claves si no existen; nunca toca datos previos.
+  7: (s) => {
+    const gs = s.gameSettings || (s.gameSettings = {});
+    if (!gs.quoteCats || typeof gs.quoteCats !== "object") gs.quoteCats = {};
+    if (typeof gs.quoteCats.direct !== "boolean") gs.quoteCats.direct = true;
+    if (typeof gs.quoteCats.reflect !== "boolean") gs.quoteCats.reflect = true;
+    if (typeof gs.availableMinutes !== "number") gs.availableMinutes = 45;
+    if (gs.dailyMissions === undefined) gs.dailyMissions = null;
+    if (!Array.isArray(gs.dailyMissionLog)) gs.dailyMissionLog = [];
+    if (!gs.extChallenges || typeof gs.extChallenges !== "object" || Array.isArray(gs.extChallenges)) gs.extChallenges = {};
+    if (!Array.isArray(gs.quoteFavorites)) gs.quoteFavorites = [];
+    if (!Array.isArray(gs.quoteLog)) gs.quoteLog = [];
+  },
 };
 
 // Fase 3: expone las relaciones implícitas (task.goalId) como links[] equivalentes.
@@ -4535,7 +5465,7 @@ function migrateState(s) {
 }
 
 const defaultState = {
-  schemaVersion: 6,     // Fase 5: nace en la versión actual (los estados guardados migran en cadena)
+  schemaVersion: 7,     // Misiones v2: nace en la versión actual (los estados guardados migran en cadena)
   profile: { name: "", timezone: "Europe/Madrid", locale: "es", theme: "system" },
   goals: [],
   tasks: [],
@@ -4980,6 +5910,700 @@ const Missions = (function() {
   }
 
   return { ensure, active, claim, progress, periodKey };
+})();
+
+/* ============================================================
+   MÓDULO 14b · MISIONES DIARIAS V2 + DESAFÍOS EXTENDIDOS (v7)
+   ------------------------------------------------------------
+   3 a 5 misiones diarias elegidas por un motor de reglas LOCAL y
+   determinista (sin IA ni servicios externos). Señales usadas:
+   categorías menos trabajadas, objetivos activos, tareas
+   pendientes, hábitos, historial de misiones, dificultad ya
+   superada, tiempo disponible y desafíos activos.
+   XP SOLO al completar (patrón ledger de Missions/Challenges).
+   Aceptar, abrir o abandonar una misión no otorga ni resta XP.
+   ============================================================ */
+const MISSION_CATEGORIES = {
+  disciplina:       { icon:"⏱️", es:"Disciplina",        en:"Discipline" },
+  mentalidad:       { icon:"🧠", es:"Mentalidad",        en:"Mindset" },
+  intelectual:      { icon:"📚", es:"Intelectual",       en:"Intellectual" },
+  social:           { icon:"🗣️", es:"Social",            en:"Social" },
+  fisica:           { icon:"💪", es:"Física",             en:"Physical" },
+  profesional:      { icon:"💼", es:"Profesional",       en:"Professional" },
+  financiera:       { icon:"💰", es:"Financiera",         en:"Financial" },
+  creatividad:      { icon:"🎨", es:"Creatividad",       en:"Creativity" },
+  autoconocimiento: { icon:"🪞", es:"Autoconocimiento",  en:"Self-knowledge" },
+};
+// XP de misión según dificultad 1-5 (configurable en Ajustes)
+function missionXp(diff) { return getXp("MISSION_D" + Math.min(5, Math.max(1, diff | 0))); }
+
+const DAILY_MISSION_TEMPLATES = [
+  // ---------- DISCIPLINA ----------
+  { id:"dis1",  cat:"disciplina", diff:1, min:10, title:{es:"Cama hecha, mente hecha", en:"Made bed, made mind"}, desc:{es:"Haz la cama y ordena tu espacio de trabajo antes de empezar el día.", en:"Make your bed and tidy your workspace before starting the day."} },
+  { id:"dis2",  cat:"disciplina", diff:1, min:5,  title:{es:"Primera alarma", en:"First alarm"}, desc:{es:"Levántate a la primera, sin snooze. Pies al suelo y de pie.", en:"Get up on the first ring, no snooze. Feet on the floor, up."} },
+  { id:"dis3",  cat:"disciplina", diff:1, min:10, title:{es:"Plan de tres", en:"Three-point plan"}, desc:{es:"Escribe las 3 tareas que SÍ pasarán hoy antes de abrir el móvil.", en:"Write the 3 tasks that WILL happen today before opening your phone."} },
+  { id:"dis4",  cat:"disciplina", diff:2, min:15, title:{es:"Bloque de arranque", en:"Kickoff block"}, desc:{es:"15 minutos en tu tarea más difícil, con el móvil en otra habitación.", en:"15 minutes on your hardest task, phone in another room."} },
+  { id:"dis5",  cat:"disciplina", diff:2, min:20, title:{es:"Cero interrupciones", en:"Zero interruptions"}, desc:{es:"Silencia todas las apps sociales durante 2 horas productivas.", en:"Silence every social app for 2 productive hours."} },
+  { id:"dis6",  cat:"disciplina", diff:2, min:15, title:{es:"Hora de cierre", en:"Shutdown hour"}, desc:{es:"Cierra el día: revisa lo hecho y deja preparado lo de mañana.", en:"Close the day: review what you did and prep tomorrow."} },
+  { id:"dis7",  cat:"disciplina", diff:3, min:30, title:{es:"Modo monje", en:"Monk mode"}, desc:{es:"30 minutos de trabajo profundo: sin música, sin pestañas, sin móvil.", en:"30 minutes of deep work: no music, no tabs, no phone."} },
+  { id:"dis8",  cat:"disciplina", diff:3, min:20, title:{es:"Regla de los 2 minutos", en:"Two-minute rule"}, desc:{es:"Atiende al instante toda tarea de menos de 2 minutos que se te cruce hoy.", en:"Handle instantly every task under 2 minutes you cross today."} },
+  { id:"dis9",  cat:"disciplina", diff:3, min:45, title:{es:"Cero quejas", en:"Zero complaints"}, desc:{es:"12 horas sin quejarte de nada ni nadie, ni siquiera por dentro.", en:"12 hours without complaining about anything or anyone, even inside."} },
+  { id:"dis10", cat:"disciplina", diff:4, min:60, title:{es:"El día del sí", en:"The yes day"}, desc:{es:"Haz hoy 3 cosas incómodas que normalmente evitas.", en:"Do 3 uncomfortable things today that you normally avoid."} },
+  { id:"dis11", cat:"disciplina", diff:4, min:60, title:{es:"Despertar de guerrero", en:"Warrior wake-up"}, desc:{es:"Levántate 45 minutos antes de lo habitual y úsalos para ti.", en:"Get up 45 minutes earlier than usual and use them for yourself."} },
+  { id:"dis12", cat:"disciplina", diff:4, min:90, title:{es:"Cero scroll", en:"Zero scroll"}, desc:{es:"Cero redes sociales durante todo el día. Bloquéalas si hace falta.", en:"Zero social media for the whole day. Block them if you must."} },
+  { id:"dis13", cat:"disciplina", diff:5, min:120, title:{es:"Inmersión total", en:"Total immersion"}, desc:{es:"2 horas seguidas en tu proyecto importante, con descansos de 5 min cada 25.", en:"2 straight hours on your important project, 5-minute breaks every 25."} },
+  { id:"dis14", cat:"disciplina", diff:1, min:10, title:{es:"Todo en su sitio", en:"Everything in place"}, desc:{es:"Deja cada espacio como lo encontraste, cada vez, durante todo el día.", en:"Leave every space as you found it, every time, all day long."} },
+  { id:"dis15", cat:"disciplina", diff:2, min:20, title:{es:"Lista negra", en:"Blacklist"}, desc:{es:"Escribe tus 3 procrastinaciones habituales y aplica el antídoto a una.", en:"Write your 3 usual procrastinations and apply the antidote to one."} },
+  { id:"dis16", cat:"disciplina", diff:3, min:40, title:{es:"Rutina blindada", en:"Armored routine"}, desc:{es:"Ejecuta una rutina de 30 min antes de dormir, sin pantallas los últimos 15.", en:"Run a 30-minute pre-sleep routine, no screens for the last 15."} },
+  { id:"dis17", cat:"disciplina", diff:2, min:15, title:{es:"Comer sin pantalla", en:"Screenless meals"}, desc:{es:"Todas tus comidas de hoy sin móvil, TV ni ordenador.", en:"All your meals today without phone, TV or computer."} },
+  { id:"dis18", cat:"disciplina", diff:4, min:75, title:{es:"Deuda vieja", en:"Old debt"}, desc:{es:"Elige un compromiso que hiciste hace tiempo y ejecútalo hoy.", en:"Pick a commitment you made long ago and execute it today."} },
+  { id:"dis19", cat:"disciplina", diff:5, min:90, title:{es:"Silencio operativo", en:"Operational silence"}, desc:{es:"Trabaja todo el día con el móvil en otra habitación.", en:"Work the whole day with your phone in another room."} },
+  { id:"dis20", cat:"disciplina", diff:3, min:30, title:{es:"Papeleo cero", en:"Zero paperwork"}, desc:{es:"Cierra 3 gestiones pendientes que llevas aplazando (llamada, correo, trámite).", en:"Close 3 pending errands you've been putting off (call, email, paperwork)."} },
+  { id:"dis21", cat:"disciplina", diff:1, min:10, title:{es:"Antes de las 9", en:"Before nine"}, desc:{es:"Completa tu tarea más importante antes de las 9 de la mañana.", en:"Finish your most important task before 9 AM."} },
+  { id:"dis22", cat:"disciplina", diff:2, min:25, title:{es:"Entrega perfecta", en:"Perfect delivery"}, desc:{es:"Termina algo que dejaste a medias, con calidad de detalle.", en:"Finish something you left half-done, with quality detail."} },
+  { id:"dis23", cat:"disciplina", diff:3, min:30, title:{es:"No puedo, prohibido", en:"'Can't' is banned"}, desc:{es:"Prohíbete hoy decir o pensar 'no puedo'. Anota cada vez que apareció.", en:"Ban yourself from saying or thinking 'I can't' today. Note every time it showed up."} },
+  { id:"dis24", cat:"disciplina", diff:4, min:60, title:{es:"El acuerdo público", en:"The public agreement"}, desc:{es:"Comunica a alguien un objetivo con fecha y pídele que te lo recuerde.", en:"Tell someone a goal with a date and ask them to hold you to it."} },
+  { id:"dis25", cat:"disciplina", diff:5, min:150, title:{es:"Jornada del guerrero", en:"Warrior's day"}, desc:{es:"Despierta temprano, sin scroll, con plan escrito y 3 bloques de trabajo profundo.", en:"Wake early, no scroll, written plan, and 3 deep work blocks."} },
+  // ---------- MENTALIDAD ----------
+  { id:"men1",  cat:"mentalidad", diff:1, min:10, title:{es:"Reencuadre rápido", en:"Quick reframe"}, desc:{es:"Toma tu problema de hoy y escribe 2 formas en que te está fortaleciendo.", en:"Take today's problem and write 2 ways it is strengthening you."} },
+  { id:"men2",  cat:"mentalidad", diff:1, min:5,  title:{es:"Victoria temprana", en:"Early win"}, desc:{es:"Logra algo, lo que sea, en los primeros 60 minutos del día.", en:"Achieve something, anything, in the first 60 minutes of the day."} },
+  { id:"men3",  cat:"mentalidad", diff:2, min:15, title:{es:"Cámara externa", en:"Outside camera"}, desc:{es:"Describe tu situación estresante como si fuera la de un amigo. ¿Qué le dirías?", en:"Describe your stressful situation as if it were a friend's. What would you tell them?"} },
+  { id:"men4",  cat:"mentalidad", diff:2, min:15, title:{es:"Inventario de miedos", en:"Fear inventory"}, desc:{es:"Escribe 3 miedos concretos y qué harías si ocurrieran igual (plan B).", en:"Write 3 concrete fears and what you'd do if they happened anyway (plan B)."} },
+  { id:"men5",  cat:"mentalidad", diff:3, min:30, title:{es:"Lo peor, primero", en:"Worst first"}, desc:{es:"Escribe el peor escenario realista de lo que evitas y tu respuesta ante él.", en:"Write the worst realistic scenario of what you avoid and your response to it."} },
+  { id:"men6",  cat:"mentalidad", diff:3, min:25, title:{es:"Diez sin lamentos", en:"Ten without whining"}, desc:{es:"10 horas sin quejas; cada vez que caes, reinicia el contador y anótalo.", en:"10 hours without complaints; each time you slip, reset the counter and note it."} },
+  { id:"men7",  cat:"mentalidad", diff:2, min:20, title:{es:"Dieta mental", en:"Mental diet"}, desc:{es:"24 horas sin noticias negativas ni contenido basura. Alimenta la mente a propósito.", en:"24 hours without negative news or junk content. Feed your mind on purpose."} },
+  { id:"men8",  cat:"mentalidad", diff:4, min:45, title:{es:"Calma bajo fuego", en:"Calm under fire"}, desc:{es:"Ten una conversación difícil con calma total: sin subir la voz ni interrumpir.", en:"Hold a difficult conversation in total calm: no raised voice, no interrupting."} },
+  { id:"men9",  cat:"mentalidad", diff:3, min:30, title:{es:"Fricción mental", en:"Mental friction"}, desc:{es:"30 minutos en lo que más pereza mental te da (idioma, lectura densa, problema complejo).", en:"30 minutes on whatever gives you the most mental friction (language, dense reading, complex problem)."} },
+  { id:"men10", cat:"mentalidad", diff:5, min:90, title:{es:"Día sin excusas", en:"No-excuse day"}, desc:{es:"Cada vez que te justifiques hoy, escribe qué harías sin la excusa. Haz 3.", en:"Every time you justify yourself today, write what you'd do without the excuse. Do 3."} },
+  { id:"men11", cat:"mentalidad", diff:1, min:10, title:{es:"Evidencia en contra", en:"Evidence against"}, desc:{es:"Escribe 1 prueba de que tu pesimismo actual está exagerado.", en:"Write 1 piece of evidence that your current pessimism is exaggerated."} },
+  { id:"men12", cat:"mentalidad", diff:2, min:20, title:{es:"Reto del espejo", en:"Mirror challenge"}, desc:{es:"Dite en voz alta, sin ironía, 3 cosas que harás bien hoy.", en:"Tell yourself out loud, without irony, 3 things you'll do well today."} },
+  { id:"men13", cat:"mentalidad", diff:3, min:40, title:{es:"Meditar la incomodidad", en:"Meditate the discomfort"}, desc:{es:"Siéntate 15 minutos con la incomodidad de lo que evitas: solo obsérvala.", en:"Sit 15 minutes with the discomfort of what you avoid: just observe it."} },
+  { id:"men14", cat:"mentalidad", diff:2, min:15, title:{es:"Rebote inmediato", en:"Instant rebound"}, desc:{es:"Tras el próximo contratiempo de hoy, escribe en 3 frases qué harás al respecto.", en:"After today's next setback, write in 3 sentences what you'll do about it."} },
+  { id:"men15", cat:"mentalidad", diff:4, min:60, title:{es:"Conversación pendiente", en:"The pending conversation"}, desc:{es:"Ten HOY esa conversación que llevas semanas aplazando.", en:"Have TODAY that conversation you've been postponing for weeks."} },
+  { id:"men16", cat:"mentalidad", diff:3, min:35, title:{es:"Silencio de 60", en:"Sixty of silence"}, desc:{es:"Una hora sin estímulos: ni música, ni podcast, ni móvil. Solo tú y tus pensamientos.", en:"One hour without stimuli: no music, no podcast, no phone. Just you and your thoughts."} },
+  { id:"men17", cat:"mentalidad", diff:2, min:15, title:{es:"Gratitud exigente", en:"Demanding gratitude"}, desc:{es:"Escribe 3 cosas buenas de hoy Y tu papel concreto en cada una.", en:"Write 3 good things about today AND your concrete role in each."} },
+  { id:"men18", cat:"mentalidad", diff:5, min:120, title:{es:"El día del no", en:"The day of no"}, desc:{es:"Di 'no' a 3 peticiones que no quieres, con amabilidad y sin sobre-justificarte.", en:"Say 'no' to 3 requests you don't want, kindly and without over-explaining."} },
+  { id:"men19", cat:"mentalidad", diff:1, min:5,  title:{es:"Pausa de seis segundos", en:"Six-second pause"}, desc:{es:"Antes de cada decisión de hoy, respira seis segundos. Todo el día.", en:"Before every decision today, breathe for six seconds. All day."} },
+  { id:"men20", cat:"mentalidad", diff:3, min:30, title:{es:"Currículum de fracasos", en:"Résumé of failures"}, desc:{es:"Escribe 3 fracasos tuyos y la habilidad que te dejó cada uno.", en:"Write 3 of your failures and the skill each one left you."} },
+  { id:"men21", cat:"mentalidad", diff:4, min:50, title:{es:"Entrenar el punto débil", en:"Train the weak spot"}, desc:{es:"Identifica tu punto débil de la semana y entrénalo 50 minutos a propósito.", en:"Identify this week's weak spot and deliberately train it for 50 minutes."} },
+  { id:"men22", cat:"mentalidad", diff:2, min:20, title:{es:"Carta al futuro", en:"Letter to the future"}, desc:{es:"Escribe una carta de 10 líneas a tu yo de dentro de un año.", en:"Write a 10-line letter to your one-year-from-now self."} },
+  { id:"men23", cat:"mentalidad", diff:3, min:25, title:{es:"Sacrificio simbólico", en:"Symbolic sacrifice"}, desc:{es:"Renuncia hoy a un placer pequeño (dulce, serie, snooze) y anota cómo te sientes.", en:"Give up one small pleasure today (sweets, show, snooze) and note how it feels."} },
+  { id:"men24", cat:"mentalidad", diff:4, min:40, title:{es:"Responsabilidad total", en:"Total ownership"}, desc:{es:"Reescribe todas tus quejas de hoy en clave 'yo puedo'.", en:"Rewrite every complaint of today in 'I can' terms."} },
+  { id:"men25", cat:"mentalidad", diff:5, min:60, title:{es:"Auditoría de creencias", en:"Belief audit"}, desc:{es:"Escribe 5 creencias que te limitan, busca su origen y reescríbelas en versión poderosa.", en:"Write 5 limiting beliefs, trace their origin and rewrite them in a powerful version."} },
+  // ---------- INTELECTUAL ----------
+  { id:"int1",  cat:"intelectual", diff:1, min:15, title:{es:"Páginas de acero", en:"Pages of steel"}, desc:{es:"Lee 10 páginas de un libro. La pantalla no cuenta.", en:"Read 10 pages of a book. Screens don't count."} },
+  { id:"int2",  cat:"intelectual", diff:2, min:30, title:{es:"Resumen feroz", en:"Fierce summary"}, desc:{es:"Estudia 25 minutos y resume lo aprendido en 5 frases propias.", en:"Study for 25 minutes and summarize it in 5 sentences of your own."} },
+  { id:"int3",  cat:"intelectual", diff:2, min:25, title:{es:"Explícalo simple", en:"Explain it simply"}, desc:{es:"Aprende un concepto nuevo y explícalo en voz alta como para un niño de 10 años.", en:"Learn a new concept and explain it out loud as if to a 10-year-old."} },
+  { id:"int4",  cat:"intelectual", diff:3, min:45, title:{es:"Inmersión difícil", en:"Hard immersion"}, desc:{es:"45 minutos de estudio sin distracciones de un tema que se te resiste.", en:"45 minutes of distraction-free study of a topic that resists you."} },
+  { id:"int5",  cat:"intelectual", diff:1, min:10, title:{es:"Tres palabras nuevas", en:"Three new words"}, desc:{es:"Aprende 3 palabras nuevas de otro idioma y úsalas en 3 frases.", en:"Learn 3 new words in another language and use them in 3 sentences."} },
+  { id:"int6",  cat:"intelectual", diff:3, min:50, title:{es:"Pregunta difícil", en:"Hard question"}, desc:{es:"Investiga 30 minutos una pregunta que no sabes responder y escribe lo hallado.", en:"Research for 30 minutes a question you can't answer and write what you found."} },
+  { id:"int7",  cat:"intelectual", diff:2, min:20, title:{es:"Notas de maestro", en:"Master notes"}, desc:{es:"Toma apuntes de algo que aprendas hoy con mapas o esquemas, no listas.", en:"Take notes on something you learn today using maps or diagrams, not lists."} },
+  { id:"int8",  cat:"intelectual", diff:4, min:75, title:{es:"Sesión doble", en:"Double session"}, desc:{es:"Dos bloques de 30 minutos de estudio, con 5 de descanso. Un tema difícil.", en:"Two 30-minute study blocks, with 5-minute breaks. One hard topic."} },
+  { id:"int9",  cat:"intelectual", diff:3, min:35, title:{es:"El curso abandonado", en:"The abandoned course"}, desc:{es:"Dedica 30 minutos al curso o tema que llevas meses sin tocar.", en:"Give 30 minutes to the course or topic you haven't touched for months."} },
+  { id:"int10", cat:"intelectual", diff:5, min:120, title:{es:"Maratón mental", en:"Mental marathon"}, desc:{es:"2 horas de estudio serio con técnica pomodoro y un resumen final de 10 líneas.", en:"2 hours of serious study with pomodoro technique and a final 10-line summary."} },
+  { id:"int11", cat:"intelectual", diff:2, min:20, title:{es:"Escucha activa", en:"Active listening"}, desc:{es:"Escucha 20 minutos de contenido intelectual y anota 3 ideas aplicables.", en:"Listen to 20 minutes of intellectual content and note 3 applicable ideas."} },
+  { id:"int12", cat:"intelectual", diff:3, min:40, title:{es:"Debate interno", en:"Internal debate"}, desc:{es:"Escribe 200 palabras defendiendo la postura contraria a la tuya.", en:"Write 200 words defending the position opposite to yours."} },
+  { id:"int13", cat:"intelectual", diff:1, min:10, title:{es:"Artículo completo", en:"Full article"}, desc:{es:"Lee un artículo largo entero y anota su argumento central.", en:"Read one long article in full and note its core argument."} },
+  { id:"int14", cat:"intelectual", diff:4, min:60, title:{es:"Crear con lo aprendido", en:"Create with it"}, desc:{es:"Dedica 1 hora a crear algo con lo que has aprendido: nota, diagrama, mini-publicación.", en:"Spend 1 hour creating something with what you've learned: note, diagram, mini-post."} },
+  { id:"int15", cat:"intelectual", diff:2, min:25, title:{es:"Memoria activa", en:"Active memory"}, desc:{es:"Memoriza 10 datos útiles (vocabulario, fórmulas) y repásalos antes de dormir.", en:"Memorize 10 useful facts (vocabulary, formulas) and review them before bed."} },
+  { id:"int16", cat:"intelectual", diff:3, min:30, title:{es:"Leer lo distinto", en:"Read different"}, desc:{es:"Lee 30 minutos de un género que nunca lees.", en:"Read 30 minutes of a genre you never read."} },
+  { id:"int17", cat:"intelectual", diff:5, min:90, title:{es:"Profundidad máxima", en:"Maximum depth"}, desc:{es:"Elige el tema más difícil de tu campo y trabájalo 90 minutos sin rendirte antes.", en:"Pick the hardest topic in your field and work it for 90 minutes without quitting early."} },
+  { id:"int18", cat:"intelectual", diff:2, min:20, title:{es:"Curiosidad dirigida", en:"Directed curiosity"}, desc:{es:"Formula 5 preguntas genuinas sobre algo que te importa y responde 2.", en:"Ask 5 genuine questions about something you care about and answer 2."} },
+  { id:"int19", cat:"intelectual", diff:3, min:45, title:{es:"Enseñar lo sabido", en:"Teach what you know"}, desc:{es:"Prepara y da una mini-clase de 10 minutos sobre algo que dominas.", en:"Prepare and give a 10-minute mini-lesson on something you master."} },
+  { id:"int20", cat:"intelectual", diff:1, min:15, title:{es:"Desayuno intelectual", en:"Intellectual breakfast"}, desc:{es:"15 minutos de lectura exigente antes de tocar cualquier pantalla.", en:"15 minutes of demanding reading before touching any screen."} },
+  { id:"int21", cat:"intelectual", diff:4, min:60, title:{es:"Examen sin piedad", en:"No-mercy test"}, desc:{es:"Haz un test o ejercicio práctico de lo que estudias y corrígete con honestidad.", en:"Take a test or practice exercise on what you study and grade yourself honestly."} },
+  { id:"int22", cat:"intelectual", diff:2, min:30, title:{es:"Cien palabras", en:"One hundred words"}, desc:{es:"Lee un artículo técnico completo y reescríbelo con tus palabras en 100 palabras.", en:"Read one full technical article and rewrite it in your own words in 100 words."} },
+  { id:"int23", cat:"intelectual", diff:3, min:40, title:{es:"Pensar por escrito", en:"Think on paper"}, desc:{es:"30 minutos pensando por escrito sobre un problema real, sin buscar en internet.", en:"30 minutes thinking in writing about a real problem, without searching the internet."} },
+  { id:"int24", cat:"intelectual", diff:5, min:150, title:{es:"Día de estudio", en:"Study day"}, desc:{es:"Tres sesiones de estudio de 45 minutos: mañana, tarde y noche.", en:"Three 45-minute study sessions: morning, afternoon and evening."} },
+  { id:"int25", cat:"intelectual", diff:4, min:60, title:{es:"Fuentes primarias", en:"Primary sources"}, desc:{es:"Lee 1 hora directamente de una fuente primaria (paper, clásico, documento oficial).", en:"Read for 1 hour straight from a primary source (paper, classic, official document)."} },
+  // ---------- SOCIAL ----------
+  { id:"soc_m1", cat:"social", diff:1, min:10, title:{es:"Tres saludos", en:"Three greetings"}, desc:{es:"Saluda con energía a 3 personas hoy, mirada y sonrisa incluidas.", en:"Greet 3 people with energy today, eye contact and smile included."} },
+  { id:"soc_m2", cat:"social", diff:2, min:15, title:{es:"Cumplido específico", en:"Specific compliment"}, desc:{es:"Haz un cumplido concreto y verdadero a alguien (no genérico).", en:"Give someone a specific, true compliment (nothing generic)."} },
+  { id:"soc_m3", cat:"social", diff:2, min:20, title:{es:"Llamada, no mensaje", en:"Call, don't text"}, desc:{es:"Llama por voz a alguien con quien hace tiempo no hablas.", en:"Voice-call someone you haven't spoken to in a while."} },
+  { id:"soc_m4", cat:"social", diff:3, min:30, title:{es:"Conversación profunda", en:"Deep conversation"}, desc:{es:"20 minutos de conversación real, sin móvil cerca y sin hablar primero de ti.", en:"20 minutes of real conversation, no phone nearby, without talking about yourself first."} },
+  { id:"soc_m5", cat:"social", diff:1, min:10, title:{es:"Escucha total", en:"Total listening"}, desc:{es:"En tu próxima conversación, habla menos del 30% del tiempo.", en:"In your next conversation, speak less than 30% of the time."} },
+  { id:"soc_m6", cat:"social", diff:3, min:45, title:{es:"Pedir ayuda", en:"Asking for help"}, desc:{es:"Pide ayuda o consejo a alguien mejor que tú en algo concreto.", en:"Ask for help or advice from someone better than you at something specific."} },
+  { id:"soc_m7", cat:"social", diff:2, min:20, title:{es:"Gracias concreta", en:"A concrete thank-you"}, desc:{es:"Agradece a alguien algo específico que hizo por ti hace tiempo.", en:"Thank someone for something specific they did for you a while ago."} },
+  { id:"soc_m8", cat:"social", diff:4, min:60, title:{es:"Riesgo social", en:"Social risk"}, desc:{es:"Haz hoy una pregunta en público que te dé un poco de vergüenza.", en:"Ask a question in public today that makes you slightly embarrassed."} },
+  { id:"soc_m9", cat:"social", diff:3, min:40, title:{es:"Reconectar", en:"Reconnect"}, desc:{es:"Escribe un mensaje largo y personal a un contacto perdido (no un '¿qué tal?').", en:"Write a long, personal message to a lost contact (not a 'how are you')."} },
+  { id:"soc_m10", cat:"social", diff:2, min:15, title:{es:"Presentación cálida", en:"Warm introduction"}, desc:{es:"Presenta a dos personas de tu círculo que deberían conocerse.", en:"Introduce two people in your circle who should know each other."} },
+  { id:"soc_m11", cat:"social", diff:5, min:90, title:{es:"Escenario pequeño", en:"Small stage"}, desc:{es:"Habla 5 minutos delante de gente: brinde, idea, historia. Sin excusas.", en:"Speak for 5 minutes in front of people: toast, idea, story. No excuses."} },
+  { id:"soc_m12", cat:"social", diff:3, min:30, title:{es:"Feedback valiente", en:"Brave feedback"}, desc:{es:"Da feedback honesto, amable y directo, a alguien que lo necesita.", en:"Give honest, kind and direct feedback to someone who needs it."} },
+  { id:"soc_m13", cat:"social", diff:2, min:20, title:{es:"Charla sin pantallas", en:"Screenless chat"}, desc:{es:"Ten 15 minutos de conversación con alguien de tu casa, sin pantallas.", en:"Have 15 minutes of conversation with someone at home, no screens."} },
+  { id:"soc_m14", cat:"social", diff:4, min:50, title:{es:"Opinión minoritaria", en:"Minority opinion"}, desc:{es:"Defiende con respeto una opinión minoritaria tuya ante un grupo.", en:"Respectfully defend a minority opinion of yours in front of a group."} },
+  { id:"soc_m15", cat:"social", diff:1, min:10, title:{es:"Nombres que pegan", en:"Names that stick"}, desc:{es:"Memoriza el nombre de 3 personas nuevas y úsalo al despedirte.", en:"Memorize the names of 3 new people and use them when saying goodbye."} },
+  { id:"soc_m16", cat:"social", diff:3, min:35, title:{es:"Mesa sin móvil", en:"Phone-free table"}, desc:{es:"Come con alguien con los móviles fuera de la mesa y conversación real.", en:"Eat with someone, phones off the table, real conversation."} },
+  { id:"soc_m17", cat:"social", diff:2, min:25, title:{es:"Iniciativa social", en:"Social initiative"}, desc:{es:"Invita a alguien a hacer algo concreto esta semana, con fecha y hora.", en:"Invite someone to do something specific this week, date and time included."} },
+  { id:"soc_m18", cat:"social", diff:4, min:60, title:{es:"Quince minutos con un referente", en:"Fifteen with a role model"}, desc:{es:"Pide 15 minutos a alguien que admiras y llega con 3 buenas preguntas.", en:"Ask someone you admire for 15 minutes and show up with 3 good questions."} },
+  { id:"soc_m19", cat:"social", diff:3, min:30, title:{es:"Malentendido limpio", en:"Clean misunderstanding"}, desc:{es:"Aborda un malentendido pendiente directamente, sin intermediarios.", en:"Address a pending misunderstanding directly, no middlemen."} },
+  { id:"soc_m20", cat:"social", diff:5, min:60, title:{es:"Reparación", en:"Repair"}, desc:{es:"Discúlpate con alguien a quien fallaste, sin excusas y sin 'pero'.", en:"Apologize to someone you failed, no excuses and no 'but'."} },
+  { id:"soc_m21", cat:"social", diff:2, min:15, title:{es:"Apoyo público", en:"Public support"}, desc:{es:"Reconoce el trabajo de alguien delante de otras personas, hoy.", en:"Recognize someone's work in front of others, today."} },
+  { id:"soc_m22", cat:"social", diff:3, min:40, title:{es:"Pregunta que importa", en:"A question that matters"}, desc:{es:"Haz a alguien una pregunta que no sea '¿qué tal?' y escucha la respuesta entera.", en:"Ask someone a question that isn't 'how are you' and hear the whole answer."} },
+  { id:"soc_m23", cat:"social", diff:1, min:10, title:{es:"Contacto visual", en:"Eye contact"}, desc:{es:"Mantén contacto visual natural en todas tus conversaciones de hoy.", en:"Hold natural eye contact in all your conversations today."} },
+  { id:"soc_m24", cat:"social", diff:4, min:45, title:{es:"No cancelar", en:"Don't cancel"}, desc:{es:"Asiste hoy al plan o quedada que te apetece cancelar. Presencial.", en:"Show up today to the plan you feel like canceling. In person."} },
+  { id:"soc_m25", cat:"social", diff:5, min:120, title:{es:"Red activa", en:"Active network"}, desc:{es:"Contacta a 5 personas de tu red con un mensaje útil para ellas, no para ti.", en:"Reach out to 5 people in your network with a message useful to them, not you."} },
+  // ---------- FÍSICA ----------
+  { id:"fis_m1",  cat:"fisica", diff:1, min:10, title:{es:"Solo escaleras", en:"Stairs only"}, desc:{es:"Todo el día sin ascensor ni escaleras mecánicas.", en:"All day without elevator or escalators."} },
+  { id:"fis_m2",  cat:"fisica", diff:2, min:20, title:{es:"Camina veinte", en:"Walk twenty"}, desc:{es:"20 minutos de caminata rápida, sin móvil en la mano.", en:"20 minutes of brisk walking, no phone in hand."} },
+  { id:"fis_m3",  cat:"fisica", diff:2, min:10, title:{es:"Ducha escocesa", en:"Scottish shower"}, desc:{es:"Termina la ducha con 60 segundos de agua fría.", en:"End your shower with 60 seconds of cold water."} },
+  { id:"fis_m4",  cat:"fisica", diff:1, min:10, title:{es:"Máquina bien engrasada", en:"Well-oiled machine"}, desc:{es:"10 minutos de estiramientos al despertar y otros antes de dormir.", en:"10 minutes of stretching when you wake and again before bed."} },
+  { id:"fis_m5",  cat:"fisica", diff:3, min:45, title:{es:"Sudor obligatorio", en:"Mandatory sweat"}, desc:{es:"30 minutos de ejercicio que te haga sudar (gym, correr, bici).", en:"30 minutes of exercise that makes you sweat (gym, run, bike)."} },
+  { id:"fis_m6",  cat:"fisica", diff:2, min:15, title:{es:"Hidratación completa", en:"Full hydration"}, desc:{es:"Bebe 2 litros de agua a lo largo del día y marca cada vaso.", en:"Drink 2 liters of water through the day and track every glass."} },
+  { id:"fis_m7",  cat:"fisica", diff:3, min:30, title:{es:"Rutina de fuerza", en:"Strength routine"}, desc:{es:"3 series de flexiones y sentadillas hasta el fallo (o 20 repeticiones).", en:"3 sets of push-ups and squats to failure (or 20 reps)."} },
+  { id:"fis_m8",  cat:"fisica", diff:4, min:60, title:{es:"Sesión larga", en:"Long session"}, desc:{es:"50 minutos de entrenamiento completo sin mirar el móvil.", en:"50 minutes of full training without checking your phone."} },
+  { id:"fis_m9",  cat:"fisica", diff:2, min:20, title:{es:"Madrugar en movimiento", en:"Moving sunrise"}, desc:{es:"Sal a caminar o correr a primera hora de la mañana.", en:"Go out to walk or run at the first hour of the morning."} },
+  { id:"fis_m10", cat:"fisica", diff:3, min:25, title:{es:"Postura de hierro", en:"Iron posture"}, desc:{es:"8 horas con la espalda recta y los hombros abiertos; corrígete cada vez que caigas.", en:"8 hours with a straight back and open shoulders; correct yourself every time you slump."} },
+  { id:"fis_m11", cat:"fisica", diff:5, min:90, title:{es:"Prueba física", en:"Fitness test"}, desc:{es:"Corre o camina 5 km seguidos, o haz tu entrenamiento más duro del mes.", en:"Run or walk 5 km non-stop, or do your hardest workout of the month."} },
+  { id:"fis_m12", cat:"fisica", diff:1, min:5,  title:{es:"Tablón del día", en:"Plank of the day"}, desc:{es:"3 planchas de 45 segundos (o hasta el fallo).", en:"3 planks of 45 seconds (or to failure)."} },
+  { id:"fis_m13", cat:"fisica", diff:2, min:25, title:{es:"Combustible real", en:"Real fuel"}, desc:{es:"Come hoy solo comida real: nada ultraprocesado antes de las 12.", en:"Eat only real food today: nothing ultra-processed before noon."} },
+  { id:"fis_m14", cat:"fisica", diff:3, min:40, title:{es:"Cero azúcar añadido", en:"Zero added sugar"}, desc:{es:"Ni un gramo de azúcar añadido ni refrescos durante todo el día.", en:"Not a gram of added sugar or sodas for the whole day."} },
+  { id:"fis_m15", cat:"fisica", diff:4, min:75, title:{es:"Doble sesión", en:"Double session"}, desc:{es:"Camina 30 minutos por la mañana Y entrena 30 minutos más tarde.", en:"Walk 30 minutes in the morning AND train 30 minutes later."} },
+  { id:"fis_m16", cat:"fisica", diff:2, min:15, title:{es:"Respiración de caja", en:"Box breathing"}, desc:{es:"3 rondas de respiración 4-4-4-4 antes de dormir.", en:"3 rounds of 4-4-4-4 breathing before bed."} },
+  { id:"fis_m17", cat:"fisica", diff:3, min:60, title:{es:"Deporte con alguien", en:"Sport with someone"}, desc:{es:"Juega un partido o entrena acompañado.", en:"Play a match or train with a partner."} },
+  { id:"fis_m18", cat:"fisica", diff:4, min:50, title:{es:"Peso real", en:"Real weight"}, desc:{es:"Entrena con pesas o resistencia 40 minutos (gym o casa).", en:"Train with weights or resistance for 40 minutes (gym or home)."} },
+  { id:"fis_m19", cat:"fisica", diff:1, min:10, title:{es:"Paseo extra", en:"Extra walk"}, desc:{es:"30 minutos extra de caminar: baja antes del transporte o pasea tras comer.", en:"30 extra walking minutes: get off transit earlier or walk after lunch."} },
+  { id:"fis_m20", cat:"fisica", diff:3, min:30, title:{es:"Sprint del guerrero", en:"Warrior sprints"}, desc:{es:"6 sprints de 30 segundos al máximo, con calentamiento previo.", en:"6 all-out 30-second sprints, with a proper warm-up first."} },
+  { id:"fis_m21", cat:"fisica", diff:2, min:20, title:{es:"Dormir como atleta", en:"Sleep like an athlete"}, desc:{es:"Acuéstate 30 minutos antes y sin pantallas los últimos 30 min.", en:"Go to bed 30 minutes earlier, no screens for the last 30."} },
+  { id:"fis_m22", cat:"fisica", diff:4, min:40, title:{es:"Movilidad total", en:"Total mobility"}, desc:{es:"30 minutos de movilidad o yoga sin rendirte antes de tiempo.", en:"30 minutes of mobility or yoga without quitting early."} },
+  { id:"fis_m23", cat:"fisica", diff:5, min:120, title:{es:"Día activo", en:"Active day"}, desc:{es:"Cero transporte motorizado en trayectos de menos de 2 km: camina o bici.", en:"Zero motorized transport for trips under 2 km: walk or cycle."} },
+  { id:"fis_m24", cat:"fisica", diff:3, min:35, title:{es:"Frío y aire", en:"Cold and air"}, desc:{es:"Ducha fría y 20 minutos de paseo al aire libre después.", en:"Cold shower and 20 minutes of outdoor walking afterwards."} },
+  { id:"fis_m25", cat:"fisica", diff:5, min:60, title:{es:"Tu deporte peor", en:"Your worst sport"}, desc:{es:"45 minutos del ejercicio que peor se te da.", en:"45 minutes of the exercise you're worst at."} },
+  // ---------- PROFESIONAL ----------
+  { id:"pro_m1",  cat:"profesional", diff:1, min:15, title:{es:"Bandeja cero", en:"Inbox zero"}, desc:{es:"Vacía la bandeja de entrada: responde, archiva o borra todo.", en:"Empty your inbox: reply, archive or delete everything."} },
+  { id:"pro_m2",  cat:"profesional", diff:2, min:30, title:{es:"La tarea fea primero", en:"Ugly task first"}, desc:{es:"Empieza el día ejecutando la tarea profesional que más evitas.", en:"Start the day by executing the work task you avoid most."} },
+  { id:"pro_m3",  cat:"profesional", diff:2, min:20, title:{es:"Perfil afilado", en:"Sharpened profile"}, desc:{es:"Actualiza un apartado de tu CV o LinkedIn con un logro medible.", en:"Update a section of your CV or LinkedIn with a measurable win."} },
+  { id:"pro_m4",  cat:"profesional", diff:3, min:60, title:{es:"Hora de foco pro", en:"Pro focus hour"}, desc:{es:"60 minutos en tu proyecto profesional sin una sola interrupción.", en:"60 minutes on your professional project with zero interruptions."} },
+  { id:"pro_m5",  cat:"profesional", diff:1, min:10, title:{es:"Mensajes evitados", en:"Avoided messages"}, desc:{es:"Responde a los 3 mensajes o correos que llevas días esquivando.", en:"Reply to the 3 messages or emails you've been dodging for days."} },
+  { id:"pro_m6",  cat:"profesional", diff:3, min:45, title:{es:"Habilidades del puesto", en:"Skills of the trade"}, desc:{es:"Dedica 30 minutos a aprender una habilidad que tu sector exige.", en:"Spend 30 minutes learning a skill your industry demands."} },
+  { id:"pro_m7",  cat:"profesional", diff:2, min:25, title:{es:"Un contacto de valor", en:"One valuable contact"}, desc:{es:"Escribe a una persona de tu sector con un mensaje que le aporte algo.", en:"Message someone in your field with something of value for them."} },
+  { id:"pro_m8",  cat:"profesional", diff:4, min:90, title:{es:"Entregable avanzado", en:"Advanced deliverable"}, desc:{es:"Avanza 90 minutos el entregable importante que llevas retrasando.", en:"Push forward 90 minutes on the important deliverable you're behind on."} },
+  { id:"pro_m9",  cat:"profesional", diff:3, min:40, title:{es:"Revisión de rumbo", en:"Course review"}, desc:{es:"Revisa tus objetivos laborales y escribe los 3 focos de la próxima semana.", en:"Review your work goals and write next week's 3 focus points."} },
+  { id:"pro_m10", cat:"profesional", diff:2, min:20, title:{es:"Pedir feedback", en:"Ask for feedback"}, desc:{es:"Pide feedback honesto sobre tu trabajo a un colega o jefe.", en:"Ask a peer or boss for honest feedback on your work."} },
+  { id:"pro_m11", cat:"profesional", diff:4, min:60, title:{es:"Postularse", en:"Apply yourself"}, desc:{es:"Postúlate hoy a esa oportunidad que llevas tiempo mirando.", en:"Apply today to that opportunity you've been eyeing."} },
+  { id:"pro_m12", cat:"profesional", diff:3, min:50, title:{es:"Dominar la reunión", en:"Own the meeting"}, desc:{es:"Prepara 3 aportaciones y hazlas en tu próxima reunión.", en:"Prepare 3 contributions and make them in your next meeting."} },
+  { id:"pro_m13", cat:"profesional", diff:1, min:10, title:{es:"Espacio pro", en:"Pro workspace"}, desc:{es:"Limpia tu escritorio físico y digital: máximo 5 pestañas abiertas.", en:"Clean your physical and digital desk: 5 open tabs maximum."} },
+  { id:"pro_m14", cat:"profesional", diff:5, min:120, title:{es:"Proyecto propio", en:"Own project"}, desc:{es:"2 horas en tu proyecto paralelo: side project, portafolio o idea.", en:"2 hours on your side project: portfolio, idea or venture."} },
+  { id:"pro_m15", cat:"profesional", diff:2, min:30, title:{es:"Automatizar algo", en:"Automate something"}, desc:{es:"Elimina o automatiza una tarea repetitiva de tu semana.", en:"Eliminate or automate one repetitive task from your week."} },
+  { id:"pro_m16", cat:"profesional", diff:3, min:45, title:{es:"Escribir como experto", en:"Write like an expert"}, desc:{es:"Escribe un texto de 400 palabras sobre algo que dominas.", en:"Write a 400-word piece about something you master."} },
+  { id:"pro_m17", cat:"profesional", diff:4, min:75, title:{es:"Entrevista simulada", en:"Mock interview"}, desc:{es:"Prepara 3 respuestas STAR de tus logros y ensáyalas en voz alta.", en:"Prepare 3 STAR answers for your achievements and rehearse them out loud."} },
+  { id:"pro_m18", cat:"profesional", diff:2, min:20, title:{es:"Desconexión laboral", en:"Work cutoff"}, desc:{es:"Cierra el ordenador a una hora fija y no lo toques hasta mañana.", en:"Shut the laptop at a fixed time and don't touch it until tomorrow."} },
+  { id:"pro_m19", cat:"profesional", diff:3, min:60, title:{es:"Formación certificable", en:"Certifiable training"}, desc:{es:"45 minutos de formación formal de tu campo.", en:"45 minutes of formal training in your field."} },
+  { id:"pro_m20", cat:"profesional", diff:5, min:150, title:{es:"Día de producción", en:"Production day"}, desc:{es:"Entrega hoy algo completo que puedas enseñar: informe, demo o maqueta.", en:"Deliver today something complete you can show: report, demo or mock-up."} },
+  { id:"pro_m21", cat:"profesional", diff:2, min:25, title:{es:"Registro de logros", en:"Win log"}, desc:{es:"Apunta tus 3 logros laborales de la semana, con cifras.", en:"Log your 3 work wins of the week, with numbers."} },
+  { id:"pro_m22", cat:"profesional", diff:3, min:40, title:{es:"Ayuda proactiva", en:"Proactive help"}, desc:{es:"Ofrece ayuda concreta a un compañero antes de que la pida.", en:"Offer concrete help to a teammate before they ask."} },
+  { id:"pro_m23", cat:"profesional", diff:4, min:60, title:{es:"Alzar la mano", en:"Raise your hand"}, desc:{es:"Aprópolate voluntariamente a una tarea visible que otros evitan.", en:"Voluntarily take on a visible task others avoid."} },
+  { id:"pro_m24", cat:"profesional", diff:3, min:30, title:{es:"Mentor inverso", en:"Reverse mentor"}, desc:{es:"Pregunta a alguien más junior cómo resolvería tu problema actual; escucha sin corregir.", en:"Ask someone more junior how they'd solve your current problem; listen without correcting."} },
+  { id:"pro_m25", cat:"profesional", diff:5, min:90, title:{es:"Plan de carrera", en:"Career plan"}, desc:{es:"Escribe dónde quieres estar en 2 años y 5 acciones concretas para este mes.", en:"Write where you want to be in 2 years and 5 concrete actions for this month."} },
+  // ---------- FINANCIERA ----------
+  { id:"fin_m1",  cat:"financiera", diff:1, min:10, title:{es:"Gastos de hoy", en:"Today's spend"}, desc:{es:"Registra todos los gastos de hoy, todos, hasta el café.", en:"Log every expense of today, all of them, coffee included."} },
+  { id:"fin_m2",  cat:"financiera", diff:2, min:15, title:{es:"Auditoría de suscripciones", en:"Subscription audit"}, desc:{es:"Revisa tus suscripciones y cancela una que no uses.", en:"Review your subscriptions and cancel one you don't use."} },
+  { id:"fin_m3",  cat:"financiera", diff:1, min:5,  title:{es:"Regla de las 48 horas", en:"48-hour rule"}, desc:{es:"Toda compra no esencial espera 48 horas. Anota lo que pospones.", en:"Every non-essential purchase waits 48 hours. Note what you postpone."} },
+  { id:"fin_m4",  cat:"financiera", diff:2, min:20, title:{es:"Presupuesto escrito", en:"Written budget"}, desc:{es:"Escribe tus ingresos y gastos fijos del mes, y tu margen real.", en:"Write your monthly fixed income and expenses, and your real margin."} },
+  { id:"fin_m5",  cat:"financiera", diff:3, min:45, title:{es:"Cazador de fugas", en:"Leak hunter"}, desc:{es:"Identifica 3 fugas de dinero recurrentes y corta una hoy mismo.", en:"Identify 3 recurring money leaks and cut one today."} },
+  { id:"fin_m6",  cat:"financiera", diff:2, min:25, title:{es:"Compra consciente", en:"Conscious spending"}, desc:{es:"Día completo sin comprar nada no esencial: cero.", en:"A full day buying nothing non-essential: zero."} },
+  { id:"fin_m7",  cat:"financiera", diff:3, min:40, title:{es:"Aprender dinero", en:"Learn money"}, desc:{es:"30 minutos de lectura seria sobre finanzas personales (libro, no reels).", en:"30 minutes of serious reading on personal finance (a book, not reels)."} },
+  { id:"fin_m8",  cat:"financiera", diff:4, min:60, title:{es:"Estructura de cuentas", en:"Account structure"}, desc:{es:"Separa gastos y ahorro en cuentas distintas y automatiza una transferencia.", en:"Split spending and saving into separate accounts and automate one transfer."} },
+  { id:"fin_m9",  cat:"financiera", diff:2, min:20, title:{es:"Comparar seguro", en:"Compare that bill"}, desc:{es:"Revisa un seguro o recibo y compara precios; simula el cambio.", en:"Review one insurance or bill and compare prices; simulate the switch."} },
+  { id:"fin_m10", cat:"financiera", diff:5, min:90, title:{es:"Plan de deuda", en:"Debt plan"}, desc:{es:"Enumera tus deudas con importes y tipos; escribe el plan de ataque por orden.", en:"List your debts with amounts and rates; write the attack plan in order."} },
+  { id:"fin_m11", cat:"financiera", diff:3, min:30, title:{es:"Fondo de emergencia", en:"Emergency fund"}, desc:{es:"Calcula tu fondo ideal y transfiere hoy una cantidad, aunque sea pequeña.", en:"Calculate your ideal emergency fund and transfer an amount today, however small."} },
+  { id:"fin_m12", cat:"financiera", diff:1, min:10, title:{es:"Solo con lista", en:"List only"}, desc:{es:"Compra solo con lista; nada entra al carrito fuera de ella.", en:"Shop only with a list; nothing enters the cart outside it."} },
+  { id:"fin_m13", cat:"financiera", diff:2, min:15, title:{es:"Cesta comparada", en:"Compared basket"}, desc:{es:"Compara el precio de 3 productos habituales en otro proveedor.", en:"Compare the price of 3 usual products at another provider."} },
+  { id:"fin_m14", cat:"financiera", diff:4, min:50, title:{es:"Ingresos extra", en:"Extra income"}, desc:{es:"Da un paso concreto para generar ingresos extra: publica, ofrece, cotiza.", en:"Take one concrete step toward extra income: publish, offer, quote."} },
+  { id:"fin_m15", cat:"financiera", diff:3, min:45, title:{es:"Estado financiero", en:"Net worth"}, desc:{es:"Calcula tu patrimonio (activos menos deudas) y ponlo por escrito.", en:"Calculate your net worth (assets minus debts) and write it down."} },
+  { id:"fin_m16", cat:"financiera", diff:2, min:20, title:{es:"Fin de comisiones", en:"End of fees"}, desc:{es:"Identifica una comisión o recargo que pagas y elimínalo.", en:"Identify one fee or surcharge you pay and kill it."} },
+  { id:"fin_m17", cat:"financiera", diff:3, min:30, title:{es:"Ahorro automático", en:"Automatic saving"}, desc:{es:"Configura una transferencia automática semanal hacia el ahorro.", en:"Set up a weekly automatic transfer into savings."} },
+  { id:"fin_m18", cat:"financiera", diff:4, min:60, title:{es:"Negociar", en:"Negotiate"}, desc:{es:"Negocia hoy una factura, prima o suscripción, con una llamada real.", en:"Negotiate one bill, premium or subscription today, with a real call."} },
+  { id:"fin_m19", cat:"financiera", diff:5, min:120, title:{es:"Presupuesto de 30 días", en:"30-day budget"}, desc:{es:"Diseña el presupuesto completo del próximo mes por categorías, con topes.", en:"Design next month's full budget by category, with caps."} },
+  { id:"fin_m20", cat:"financiera", diff:2, min:25, title:{es:"Cocinar vs fuera", en:"Cook vs eat out"}, desc:{es:"Cocina hoy y calcula lo ahorrado frente a comer fuera.", en:"Cook today and calculate what you saved versus eating out."} },
+  { id:"fin_m21", cat:"financiera", diff:3, min:40, title:{es:"Cifra con fecha", en:"Number with a date"}, desc:{es:"Define un objetivo de ahorro con cantidad y fecha; calcula lo semanal.", en:"Define a savings goal with amount and date; compute the weekly figure."} },
+  { id:"fin_m22", cat:"financiera", diff:1, min:10, title:{es:"Cero micro-gastos", en:"Zero micro-spends"}, desc:{es:"Ni cafetería, ni máquinas, ni kiosco durante todo el día.", en:"No café shop, no vending, no kiosk for the entire day."} },
+  { id:"fin_m23", cat:"financiera", diff:4, min:75, title:{es:"Diversificar el conocimiento", en:"Diversify knowledge"}, desc:{es:"45 minutos para entender una alternativa de ahorro que no dominas.", en:"45 minutes to understand a savings vehicle you don't master yet."} },
+  { id:"fin_m24", cat:"financiera", diff:2, min:15, title:{es:"Dinero y tiempo", en:"Money and time"}, desc:{es:"Calcula lo que ganas por hora y decide si tu última compra valió esas horas.", en:"Compute your hourly rate and decide whether your last purchase was worth those hours."} },
+  { id:"fin_m25", cat:"financiera", diff:5, min:60, title:{es:"Auditoría anual", en:"Annual audit"}, desc:{es:"Revisa tus 3 mayores gastos del año y escribe cómo reducirlos el próximo.", en:"Review your 3 biggest expenses of the year and write how to cut them next year."} },
+  // ---------- CREATIVIDAD ----------
+  { id:"cre_m1",  cat:"creatividad", diff:1, min:10, title:{es:"Boceto sin borrar", en:"No-erase sketch"}, desc:{es:"Dibuja algo, lo que sea, en 10 minutos y sin borrar nada.", en:"Draw something, anything, in 10 minutes without erasing anything."} },
+  { id:"cre_m2",  cat:"creatividad", diff:2, min:20, title:{es:"Escritura libre", en:"Free writing"}, desc:{es:"Escribe 300 palabras seguidas sin pararte a corregir nada.", en:"Write 300 words straight without stopping to correct anything."} },
+  { id:"cre_m3",  cat:"creatividad", diff:2, min:25, title:{es:"Crear con lo que hay", en:"Create with what's there"}, desc:{es:"Crea algo usando solo materiales que ya tienes y pensabas tirar.", en:"Create something using only materials you already have and meant to toss."} },
+  { id:"cre_m4",  cat:"creatividad", diff:1, min:10, title:{es:"Diez ideas forzadas", en:"Ten forced ideas"}, desc:{es:"Escribe 10 ideas en 10 minutos sobre un problema tuyo, malas incluidas.", en:"Write 10 ideas in 10 minutes about one of your problems, bad ones included."} },
+  { id:"cre_m5",  cat:"creatividad", diff:3, min:45, title:{es:"Copiar al maestro", en:"Copy the master"}, desc:{es:"Estudia una obra que admiras y recrea tu propia versión, 30 minutos.", en:"Study a work you admire and recreate your own version, 30 minutes."} },
+  { id:"cre_m6",  cat:"creatividad", diff:2, min:20, title:{es:"Ruta nueva", en:"New route"}, desc:{es:"Cambia tu ruta de hoy y fotografía algo que nadie habría mirado.", en:"Change today's route and photograph something nobody would have noticed."} },
+  { id:"cre_m7",  cat:"creatividad", diff:3, min:60, title:{es:"Cocina inventada", en:"Invented cooking"}, desc:{es:"Cocina un plato inventado con lo que haya, sin receta.", en:"Cook an invented dish with whatever there is, no recipe."} },
+  { id:"cre_m8",  cat:"creatividad", diff:2, min:15, title:{es:"Melodía propia", en:"Own melody"}, desc:{es:"Tararea o graba 1 minuto de melodía inventada por ti.", en:"Hum or record 1 minute of a melody you invented."} },
+  { id:"cre_m9",  cat:"creatividad", diff:4, min:75, title:{es:"Proyecto creativo", en:"Creative project"}, desc:{es:"60 minutos avanzando tu proyecto creativo personal.", en:"60 minutes pushing your personal creative project forward."} },
+  { id:"cre_m10", cat:"creatividad", diff:1, min:5,  title:{es:"Renombrar el mundo", en:"Rename the world"}, desc:{es:"Pon 5 nombres alternativos a objetos de tu casa.", en:"Give 5 alternative names to objects in your home."} },
+  { id:"cre_m11", cat:"creatividad", diff:3, min:40, title:{es:"Formato nuevo", en:"New format"}, desc:{es:"Explica tu día en un formato que nunca usas: poema, cómic o mapa.", en:"Explain your day in a format you never use: poem, comic or map."} },
+  { id:"cre_m12", cat:"creatividad", diff:2, min:30, title:{es:"Microhistoria", en:"Micro-story"}, desc:{es:"Escribe una historia de exactamente 100 palabras.", en:"Write a story of exactly 100 words."} },
+  { id:"cre_m13", cat:"creatividad", diff:4, min:60, title:{es:"Técnica nueva", en:"New technique"}, desc:{es:"45 minutos practicando una técnica creativa que no dominas.", en:"45 minutes practicing a creative technique you don't master."} },
+  { id:"cre_m14", cat:"creatividad", diff:2, min:20, title:{es:"Color prohibido", en:"Forbidden color"}, desc:{es:"Crea algo hoy usando tu color menos favorito.", en:"Create something today using your least favorite color."} },
+  { id:"cre_m15", cat:"creatividad", diff:5, min:120, title:{es:"Terminar la obra", en:"Finish the piece"}, desc:{es:"Completa de una vez esa creación que llevas a medias.", en:"Finish at last that creation you've left half-done."} },
+  { id:"cre_m16", cat:"creatividad", diff:3, min:35, title:{es:"Crear para alguien", en:"Create for someone"}, desc:{es:"Haz algo creativo específicamente para alegrar el día a alguien.", en:"Make something creative specifically to brighten someone's day."} },
+  { id:"cre_m17", cat:"creatividad", diff:2, min:15, title:{es:"Contraintuitivo", en:"Counter-intuitive"}, desc:{es:"Haz una tarea rutinaria de hoy de una forma completamente distinta.", en:"Do one routine task of today in a completely different way."} },
+  { id:"cre_m18", cat:"creatividad", diff:3, min:45, title:{es:"Mostrar la obra", en:"Show the work"}, desc:{es:"Publica o muestra algo que creaste, aunque no esté perfecto.", en:"Publish or show something you created, even if imperfect."} },
+  { id:"cre_m19", cat:"creatividad", diff:1, min:10, title:{es:"Escucha completa", en:"Full listen"}, desc:{es:"Escucha un álbum entero sin hacer nada más.", en:"Listen to a full album without doing anything else."} },
+  { id:"cre_m20", cat:"creatividad", diff:4, min:60, title:{es:"Improvisar", en:"Improvise"}, desc:{es:"Improvisa 15 minutos sobre tu habilidad (instrumento, escritura, cocina), sin plan.", en:"Improvise 15 minutes on your craft (instrument, writing, cooking), no plan."} },
+  { id:"cre_m21", cat:"creatividad", diff:2, min:25, title:{es:"Cinco fotos con historia", en:"Five-photo story"}, desc:{es:"Toma 5 fotos de hoy que juntas cuenten una historia.", en:"Take 5 photos of today that together tell a story."} },
+  { id:"cre_m22", cat:"creatividad", diff:5, min:150, title:{es:"Retiro creativo", en:"Creative retreat"}, desc:{es:"2 horas sin pantallas creando lo que te apetezca.", en:"2 screen-free hours creating whatever you want."} },
+  { id:"cre_m23", cat:"creatividad", diff:3, min:30, title:{es:"Caja de ideas", en:"Idea box"}, desc:{es:"Prepara tu sistema de captura de ideas y registra 5 hoy.", en:"Set up your idea-capture system and log 5 ideas today."} },
+  { id:"cre_m24", cat:"creatividad", diff:2, min:20, title:{es:"Rincón creativo", en:"Creative corner"}, desc:{es:"Reorganiza un rincón de tu casa para que invite a crear.", en:"Reorganize a corner of your home so it invites creating."} },
+  { id:"cre_m25", cat:"creatividad", diff:4, min:90, title:{es:"Creación conjunta", en:"Joint creation"}, desc:{es:"Propón a alguien una pequeña creación conjunta y empezadla hoy.", en:"Propose a small joint creation to someone and start it today."} },
+  // ---------- AUTOCONOCIMIENTO ----------
+  { id:"auc1",  cat:"autoconocimiento", diff:1, min:10, title:{es:"Tres emociones", en:"Three emotions"}, desc:{es:"Identifica y escribe 3 emociones concretas de hoy y qué las disparó.", en:"Identify and write 3 concrete emotions of today and what triggered them."} },
+  { id:"auc2",  cat:"autoconocimiento", diff:2, min:15, title:{es:"Diario de diez", en:"Ten-minute journal"}, desc:{es:"Escribe 10 minutos sin filtro sobre tu día.", en:"Write for 10 unfiltered minutes about your day."} },
+  { id:"auc3",  cat:"autoconocimiento", diff:2, min:20, title:{es:"Patrón cazado", en:"Pattern caught"}, desc:{es:"Identifica un patrón que se repite en tus días y anótalo con dos ejemplos.", en:"Identify a pattern that repeats in your days and log it with two examples."} },
+  { id:"auc4",  cat:"autoconocimiento", diff:1, min:5,  title:{es:"La pregunta de energía", en:"The energy question"}, desc:{es:"Responde por escrito: ¿qué me dio energía hoy y qué me la quitó?", en:"Answer in writing: what gave me energy today and what drained it?"} },
+  { id:"auc5",  cat:"autoconocimiento", diff:3, min:40, title:{es:"Auditoría de tiempo", en:"Time audit"}, desc:{es:"Anota qué hiciste en cada hora del día y revisa dónde se fue tu vida hoy.", en:"Note what you did each hour of the day and review where your day went."} },
+  { id:"auc6",  cat:"autoconocimiento", diff:2, min:25, title:{es:"Valores en acción", en:"Values in action"}, desc:{es:"Escribe tus 3 valores y una acción de hoy alineada con cada uno.", en:"Write your 3 values and one of today's actions aligned with each."} },
+  { id:"auc7",  cat:"autoconocimiento", diff:3, min:45, title:{es:"La sombra", en:"The shadow"}, desc:{es:"Escribe qué te irrita de los demás y qué te dice de ti, media página.", en:"Write what irritates you about others and what it says about you, half a page."} },
+  { id:"auc8",  cat:"autoconocimiento", diff:2, min:15, title:{es:"Termómetro de energía", en:"Energy thermometer"}, desc:{es:"Registra tu energía 3 veces hoy y qué la movió en cada momento.", en:"Log your energy 3 times today and what moved it each time."} },
+  { id:"auc9",  cat:"autoconocimiento", diff:4, min:60, title:{es:"Línea de vida", en:"Lifeline"}, desc:{es:"Dibuja tu línea de vida con los 10 hitos que te hicieron quien eres.", en:"Draw your lifeline with the 10 milestones that made you who you are."} },
+  { id:"auc10", cat:"autoconocimiento", diff:1, min:10, title:{es:"Feedback interno", en:"Inner feedback"}, desc:{es:"Pregúntate en qué fallaste hoy. Sin castigo: con plan para mañana.", en:"Ask yourself where you fell short today. No punishment: with a plan for tomorrow."} },
+  { id:"auc11", cat:"autoconocimiento", diff:3, min:35, title:{es:"Carta al pasado", en:"Letter to the past"}, desc:{es:"Escribe media página a tu yo de hace 5 años con lo que necesitaba oír.", en:"Write half a page to your 5-years-ago self with what they needed to hear."} },
+  { id:"auc12", cat:"autoconocimiento", diff:2, min:20, title:{es:"Inventario de flow", en:"Flow inventory"}, desc:{es:"Lista 10 cosas que te absorben y cuándo fue la última vez que hiciste cada una.", en:"List 10 things that absorb you and when you last did each."} },
+  { id:"auc13", cat:"autoconocimiento", diff:5, min:90, title:{es:"Sesión de identidad", en:"Identity session"}, desc:{es:"Responde por escrito una página: quién soy cuando nadie mira, qué quiero construir, qué evito.", en:"Answer one full page in writing: who am I when nobody watches, what do I want to build, what am I avoiding."} },
+  { id:"auc14", cat:"autoconocimiento", diff:2, min:15, title:{es:"Disparadores", en:"Triggers"}, desc:{es:"Anota 3 situaciones que te sacaron de quicio hoy y tu reacción real.", en:"Note 3 situations that threw you off today and your actual reaction."} },
+  { id:"auc15", cat:"autoconocimiento", diff:3, min:40, title:{es:"Test de satisfacción", en:"Satisfaction test"}, desc:{es:"Puntúa de 0 a 10 ocho áreas de tu vida y escribe el porqué de las dos peores.", en:"Score 8 areas of your life 0-10 and write the why of the two worst."} },
+  { id:"auc16", cat:"autoconocimiento", diff:1, min:10, title:{es:"Diálogo con el cuerpo", en:"Body dialogue"}, desc:{es:"Escanea tu cuerpo de pies a cabeza y escribe qué te pide.", en:"Scan your body from toes to head and write what it's asking for."} },
+  { id:"auc17", cat:"autoconocimiento", diff:2, min:25, title:{es:"Definir el éxito", en:"Define success"}, desc:{es:"Escribe tu definición de éxito en 2 frases, no la de nadie más.", en:"Write your definition of success in 2 sentences, nobody else's."} },
+  { id:"auc18", cat:"autoconocimiento", diff:4, min:50, title:{es:"El espejo honesto", en:"The honest mirror"}, desc:{es:"Mírate 5 minutos al espejo y escribe lo que sientes sin juzgarte.", en:"Look at yourself in the mirror for 5 minutes and write what you feel without judging."} },
+  { id:"auc19", cat:"autoconocimiento", diff:3, min:30, title:{es:"Lo que evito", en:"What I avoid"}, desc:{es:"Lista lo que has evitado esta semana; elige lo pequeño y hazlo hoy.", en:"List what you've avoided this week; pick the small one and do it today."} },
+  { id:"auc20", cat:"autoconocimiento", diff:2, min:20, title:{es:"Día perfecto ordinario", en:"Ordinary perfect day"}, desc:{es:"Describe tu día perfecto ordinario en detalle. ¿Cuánto de él eliges hoy?", en:"Describe your ordinary perfect day in detail. How much of it do you choose today?"} },
+  { id:"auc21", cat:"autoconocimiento", diff:3, min:45, title:{es:"Creencias heredadas", en:"Inherited beliefs"}, desc:{es:"Escribe 5 frases que oíste de niño y que aún te dirigen; marca cuáles te sirven.", en:"Write 5 phrases you heard as a child that still steer you; mark which ones serve you."} },
+  { id:"auc22", cat:"autoconocimiento", diff:1, min:5,  title:{es:"Honestidad en voz alta", en:"Out-loud honesty"}, desc:{es:"Di en voz alta qué no hiciste bien hoy, sin excusa, y planea arreglarlo.", en:"Say out loud what you didn't do well today, no excuse, and plan to fix it."} },
+  { id:"auc23", cat:"autoconocimiento", diff:4, min:50, title:{es:"Auditoría social", en:"Social audit"}, desc:{es:"Enumera las 5 personas con las que más tiempo pasas: ¿te acercan o te alejan de tu meta?", en:"List the 5 people you spend the most time with: do they move you toward or away from your goal?"} },
+  { id:"auc24", cat:"autoconocimiento", diff:3, min:35, title:{es:"Miedo por escrito", en:"Fear on paper"}, desc:{es:"Escribe tu mayor miedo actual en una página entera; después resúmelo en una frase.", en:"Write your current biggest fear across a full page; then summarize it in one sentence."} },
+  { id:"auc25", cat:"autoconocimiento", diff:5, min:120, title:{es:"Autorretrato", en:"Self-portrait"}, desc:{es:"Escríbete una página: quién eres hoy, quién quieres ser en un año y qué harás esta semana por ello.", en:"Write yourself one page: who you are today, who you want to be in a year, and what you'll do this week for it."} },
+];
+
+/* ---------- MÓDULO 15b · DESAFÍOS EXTENDIDOS (semanal/mensual/jefe) ----------
+   Objetivos medibles derivados del estado real (stats), con periodo,
+   estado (none/active/done), progreso calculado y recompensa única
+   por ledger. La selección del periodo es determinista por su clave. */
+const EXT_CHALLENGE_TEMPLATES = [
+  // --- semanales ---
+  { id:"xw_focus",    kind:"focus",              period:"week",  target:120, cat:"disciplina",
+    title:{es:"Máquina del foco", en:"Focus machine"},
+    desc:{es:"Acumula 120 minutos de concentración esta semana.", en:"Stack up 120 focus minutes this week."} },
+  { id:"xw_journal",  kind:"journalEntries",     period:"week",  target:4,   cat:"autoconocimiento",
+    title:{es:"Alma por escrito", en:"Soul on paper"},
+    desc:{es:"Escribe 4 entradas de diario esta semana.", en:"Write 4 journal entries this week."} },
+  { id:"xw_chal",     kind:"challengeDays",      period:"week",  target:4,   cat:"mentalidad",
+    title:{es:"Rompe-zona", en:"Zone breaker"},
+    desc:{es:"Completa 4 desafíos diarios esta semana.", en:"Complete 4 daily challenges this week."} },
+  { id:"xw_energy",   kind:"energyLogs",         period:"week",  target:10,  cat:"autoconocimiento",
+    title:{es:"Pulso consciente", en:"Conscious pulse"},
+    desc:{es:"Registra tu energía 10 veces esta semana.", en:"Log your energy 10 times this week."} },
+  { id:"xw_missions", kind:"missionsDone",       period:"week",  target:12,  cat:"disciplina",
+    title:{es:"Ejecutor de semana", en:"Week executor"},
+    desc:{es:"Completa 12 misiones diarias esta semana.", en:"Complete 12 daily missions this week."} },
+  { id:"xw_cats",     kind:"missionCats",        period:"week",  target:5,   cat:"mentalidad",
+    title:{es:"Explorador de facetas", en:"Facet explorer"},
+    desc:{es:"Completa misiones de 5 categorías distintas esta semana.", en:"Complete missions from 5 different categories this week."} },
+  // --- mensuales ---
+  { id:"xm_tasks",    kind:"tasks",              period:"month", target:40,  cat:"profesional",
+    title:{es:"Torre de tareas", en:"Task tower"},
+    desc:{es:"Completa 40 tareas este mes.", en:"Complete 40 tasks this month."} },
+  { id:"xm_focus",    kind:"focus",              period:"month", target:600, cat:"disciplina",
+    title:{es:"Forja interior", en:"Inner forge"},
+    desc:{es:"Acumula 600 minutos de concentración este mes.", en:"Stack up 600 focus minutes this month."} },
+  { id:"xm_learn",    kind:"learn",              period:"month", target:300, cat:"intelectual",
+    title:{es:"Biblioteca interna", en:"Inner library"},
+    desc:{es:"Acumula 300 minutos de aprendizaje este mes.", en:"Stack up 300 learning minutes this month."} },
+  { id:"xm_journal",  kind:"journalEntries",     period:"month", target:12,  cat:"autoconocimiento",
+    title:{es:"Crónica honesta", en:"Honest chronicle"},
+    desc:{es:"Escribe 12 entradas de diario este mes.", en:"Write 12 journal entries this month."} },
+  { id:"xm_chal",     kind:"challengeDays",      period:"month", target:15,  cat:"mentalidad",
+    title:{es:"Cazador de confort", en:"Comfort hunter"},
+    desc:{es:"Completa 15 desafíos diarios este mes.", en:"Complete 15 daily challenges this month."} },
+  { id:"xm_missions", kind:"missionsDone",       period:"month", target:30,  cat:"disciplina",
+    title:{es:"Constancia de hierro", en:"Iron consistency"},
+    desc:{es:"Completa 30 misiones diarias este mes.", en:"Complete 30 daily missions this month."} },
+  // --- jefes (1 al mes, muy exigentes) ---
+  { id:"xb_warrior",  kind:"missionsDistinctDays", period:"boss", target:20,  cat:"disciplina",
+    title:{es:"JEFE · El Mes del Guerrero", en:"BOSS · The Warrior Month"},
+    desc:{es:"Completa misiones diarias en 20 días distintos este mes.", en:"Complete daily missions on 20 distinct days this month."} },
+  { id:"xb_time",     kind:"focus",               period:"boss", target:1000, cat:"disciplina",
+    title:{es:"JEFE · Devorador de tiempo", en:"BOSS · Time devourer"},
+    desc:{es:"Acumula 1000 minutos de concentración este mes.", en:"Stack up 1000 focus minutes this month."} },
+  { id:"xb_executor", kind:"tasks",               period:"boss", target:60,  cat:"profesional",
+    title:{es:"JEFE · Ejecutor imparable", en:"BOSS · Relentless executor"},
+    desc:{es:"Completa 60 tareas este mes.", en:"Complete 60 tasks this month."} },
+  { id:"xb_facets",   kind:"missionCats",         period:"boss", target:9,   cat:"autoconocimiento",
+    title:{es:"JEFE · Las Nueve Facetas", en:"BOSS · The Nine Facets"},
+    desc:{es:"Completa al menos una misión de cada una de las 9 categorías este mes.", en:"Complete at least one mission from each of the 9 categories this month."} },
+  { id:"xb_mirror",   kind:"journalEntries",      period:"boss", target:20,  cat:"autoconocimiento",
+    title:{es:"JEFE · Espejo del alma", en:"BOSS · Mirror of the soul"},
+    desc:{es:"Escribe 20 entradas de diario este mes.", en:"Write 20 journal entries this month."} },
+  { id:"xb_verdugo",  kind:"challengeDays",       period:"boss", target:22,  cat:"mentalidad",
+    title:{es:"JEFE · Verdugo del confort", en:"BOSS · Comfort executioner"},
+    desc:{es:"Completa 22 desafíos diarios este mes.", en:"Complete 22 daily challenges this month."} },
+];
+
+const ExtChallenges = (function() {
+  // clave de periodo: semana = lunes ISO; mes/boss = YYYY-MM-01
+  function periodKeyExt(period) {
+    const d = new Date();
+    if (period === "week") {
+      const tmp = new Date(d);
+      const day = (tmp.getDay() + 6) % 7; // 0=lunes
+      tmp.setDate(tmp.getDate() - day);
+      return tmp.toISOString().slice(0, 10);
+    }
+    return d.toISOString().slice(0, 8) + "01";
+  }
+  function periodStart(period) { return periodKeyExt(period); }
+  function xpKey(period) { return period === "week" ? "CHALLENGE_WEEKLY" : period === "month" ? "CHALLENGE_MONTHLY" : "CHALLENGE_BOSS"; }
+  function reward(period) { return getXp(xpKey(period)); }
+
+  // Progreso medible derivado del estado real (mismo criterio que Missions v1)
+  function progressFor(tmpl, from) {
+    switch (tmpl.kind) {
+      case "focus":
+        return state.focus_sessions.filter(s => s.date >= from && s.mode !== "break").reduce((a, s) => a + (s.minutes || 0), 0);
+      case "tasks":
+        return state.tasks.filter(x => x.status === "done" && x.date >= from).length;
+      case "learn":
+        return state.learnings.filter(l => l.date >= from).reduce((a, l) => a + (l.minutes || 0), 0);
+      case "journalEntries":
+        return state.journal.filter(j => j.date >= from).length;
+      case "challengeDays":
+        return state.challenges.filter(c => c.status === "done" && c.date >= from).length;
+      case "energyLogs":
+        return state.energy_logs.filter(e => e.date >= from).length;
+      case "missionsDone":
+        return (state.gameSettings.dailyMissionLog || []).filter(e => e.st === 1 && e.d >= from).length;
+      case "missionCats": {
+        const cats = new Set((state.gameSettings.dailyMissionLog || []).filter(e => e.st === 1 && e.d >= from).map(e => e.cat));
+        return cats.size;
+      }
+      case "missionsDistinctDays": {
+        const days = new Set((state.gameSettings.dailyMissionLog || []).filter(e => e.st === 1 && e.d >= from).map(e => e.d));
+        return days.size;
+      }
+    }
+    return 0;
+  }
+
+  // Genera (o reutiliza) el slot de cada periodo. Determinista por clave.
+  function ensure() {
+    const gs = state.gameSettings;
+    if (!gs.extChallenges || typeof gs.extChallenges !== "object") gs.extChallenges = {};
+    let dirty = false;
+    ["week", "month", "boss"].forEach(period => {
+      const key = periodKeyExt(period);
+      let slot = gs.extChallenges[period];
+      if (!slot || slot.key !== key) {
+        const pool = EXT_CHALLENGE_TEMPLATES.filter(t => t.period === period);
+        const tmpl = pool[hashStr(key + "|" + period) % pool.length];
+        gs.extChallenges[period] = { key, tid: tmpl.id, st: "none", ts: Date.now(), xpTs: null };
+        dirty = true;
+      }
+    });
+    if (dirty) saveState();
+  }
+
+  function slotOf(period) { ensure(); return state.gameSettings.extChallenges[period]; }
+
+  // Info completa de los 3 tipos (para la UI de Challenges)
+  function info() {
+    ensure();
+    return ["week", "month", "boss"].map(period => {
+      const slot = state.gameSettings.extChallenges[period];
+      const tmpl = EXT_CHALLENGE_TEMPLATES.find(t => t.id === slot.tid) || EXT_CHALLENGE_TEMPLATES[0];
+      const prog = progressFor(tmpl, slot.key);
+      const target = tmpl.target;
+      return {
+        period, key: slot.key, st: slot.st, ts: slot.ts,
+        tid: tmpl.id, cat: tmpl.cat, title: tmpl.title, desc: tmpl.desc,
+        progress: Math.min(prog, target), raw: prog, target, pct: target ? Math.min(100, Math.round((prog / target) * 100)) : 0,
+        reward: reward(period), done: slot.st === "done", active: slot.st === "active",
+        reachable: prog >= target,
+      };
+    });
+  }
+
+  function accept(period) {
+    const slot = slotOf(period);
+    if (slot.st === "none") { slot.st = "active"; slot.ts = Date.now(); saveState(); }
+    return slot;
+  }
+
+  // Recompensa única: valida condición de finalización y deduplica por ledger
+  function claim(period) {
+    const slot = slotOf(period);
+    const tmpl = EXT_CHALLENGE_TEMPLATES.find(t => t.id === slot.tid);
+    if (!tmpl || slot.st !== "active") return 0;
+    if (progressFor(tmpl, slot.key) < tmpl.target) return 0; // condición no validada
+    const key = "EXTCH:" + slot.key + ":" + period;
+    if (state.game.ledger.some(e => e.dedupeKey === key)) { slot.st = "done"; saveState(); return 0; }
+    const xp = reward(period);
+    state.game.ledger.push({ id: uid(), dedupeKey: key, type: xpKey(period), xp, ts: Date.now() });
+    state.game.xp += xp;
+    slot.st = "done"; slot.xpTs = Date.now();
+    saveState();
+    return xp;
+  }
+
+  // Categorías con desafío extendido activo (señal para el motor de selección)
+  function activeCats() {
+    ensure();
+    const out = new Set();
+    ["week", "month", "boss"].forEach(period => {
+      const slot = state.gameSettings.extChallenges[period];
+      if (slot.st === "active") {
+        const tmpl = EXT_CHALLENGE_TEMPLATES.find(t => t.id === slot.tid);
+        if (tmpl) out.add(tmpl.cat);
+      }
+    });
+    return out;
+  }
+
+  return { ensure, info, accept, claim, activeCats, progressFor, periodKeyExt };
+})();
+
+/* ---------- MÓDULO 14c · MOTOR DE SELECCIÓN (misiones diarias) ----------
+   Determinista: misma fecha + mismo estado => mismas misiones.
+   La aleatoriedad solo entra como jitter semillado (LCG sobre hashStr
+   de la fecha), nunca Math.random, para que el día sea reproducible. */
+const DailyMissions = (function() {
+  const NO_REPEAT_DAYS = 14;   // ventana de no repetición de plantillas
+  const LOG_DAYS = 90;         // retención del historial
+
+  function shiftDate(dateStr, n) {
+    const d = new Date(dateStr + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // --- Señal 1: categorías menos trabajadas (últimos 30 días) ---
+  function catUsage(days) {
+    const from = shiftDate(todayStr(), -(days || 30));
+    const counts = {};
+    Object.keys(MISSION_CATEGORIES).forEach(c => counts[c] = 0);
+    (state.gameSettings.dailyMissionLog || []).forEach(e => {
+      if (e.d >= from && counts[e.cat] != null) counts[e.cat] += 1;
+    });
+    return counts;
+  }
+
+  // --- Señal 2/3/4: objetivos activos, tareas pendientes y hábitos ---
+  const MISSION_CAT_KEYWORDS = {
+    fisica: ["correr", "gym", "gimnasio", "peso", "maraton", "maratón", "deporte", "entrenar", "salud", "caminar", "dieta", "dormir", "fitness", "run"],
+    financiera: ["ahorro", "ahorrar", "dinero", "deuda", "deudas", "invertir", "inversión", "presupuesto", "gasto", "gastos", "finanzas", "sueldo"],
+    profesional: ["trabajo", "trabajar", "carrera", "curriculum", "currículum", "cv", "entrevista", "cliente", "empresa", "negocio", "jefe", "promoción", "promocion"],
+    intelectual: ["idioma", "inglés", "ingles", "leer", "libro", "estudiar", "aprender", "curso", "examen", "universidad", "estudio"],
+    creatividad: ["escribir", "dibujar", "música", "musica", "tocar", "fotos", "fotografía", "fotografia", "diseñar", "disenar", "crear", "arte", "guitarra", "piano"],
+    social: ["amigos", "amistad", "familia", "llamar", "hablar", "conocer", "gente", "salir", "pareja", "quedar", "social"],
+    mentalidad: ["meditar", "meditación", "meditacion", "calma", "ansiedad", "gratitud", "mental", "confianza", "miedo"],
+    disciplina: ["rutina", "madrugar", "orden", "limpiar", "planificar", "horario", "disciplina", "productiv"],
+    autoconocimiento: ["diario", "reflexión", "reflexion", "terapia", "emociones", "conocerme", "autoconocimiento", "animo", "ánimo"],
+  };
+  function matchedCats() {
+    const texts = [];
+    state.goals.filter(g => g.status === "active").forEach(g => texts.push((g.title || "") + " " + (g.desc || "")));
+    state.habits.forEach(h => texts.push(h.name || ""));
+    state.tasks.filter(x => x.status !== "done").forEach(x => texts.push(x.title || ""));
+    const blob = texts.join(" ").toLowerCase();
+    const hits = {};
+    Object.keys(MISSION_CAT_KEYWORDS).forEach(cat => {
+      hits[cat] = MISSION_CAT_KEYWORDS[cat].some(k => blob.includes(k));
+    });
+    return hits;
+  }
+
+  // --- Señal 5: energía de hoy (modula el tiempo disponible) ---
+  function todayEnergy() {
+    const today = todayStr();
+    const e = (state.energy_logs || []).filter(x => x.date === today).sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+    return e ? (+e.level || 3) : null;
+  }
+
+  // --- Señal 7: tiempo disponible (ajuste + energía) ---
+  function budgetMinutes() {
+    let m = (typeof state.gameSettings.availableMinutes === "number") ? state.gameSettings.availableMinutes : 45;
+    const en = todayEnergy();
+    if (en != null) {
+      if (en <= 2) m = Math.round(m * 0.7);
+      else if (en >= 4) m = Math.round(m * 1.2);
+    }
+    return Math.max(15, Math.min(180, m));
+  }
+  function missionCount(budget) {
+    if (budget < 30) return 3;
+    if (budget < 60) return 4;
+    return 5;
+  }
+
+  // --- Señal 6: dificultad superada (media de completadas, 30 días) ---
+  function difficultyProfile() {
+    const from = shiftDate(todayStr(), -30);
+    const done = (state.gameSettings.dailyMissionLog || []).filter(e => e.d >= from && e.st === 1);
+    if (!done.length) return { avg: 1.5, count: 0 };
+    const diffs = done.map(e => e.diff || 1);
+    return { avg: diffs.reduce((a, b) => a + b, 0) / diffs.length, count: diffs.length };
+  }
+
+  // Puntuación determinista de todas las plantillas para una fecha
+  function scoreTemplates(dateKey, salt) {
+    let seed = hashStr(dateKey + "|" + (salt || 0));
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    const log = state.gameSettings.dailyMissionLog || [];
+    const recentFrom = shiftDate(todayStr(), -NO_REPEAT_DAYS);
+    const recentTids = new Set(log.filter(e => e.d >= recentFrom).map(e => e.tid));
+    const usage = catUsage(30);
+    const maxUse = Math.max(1, ...Object.values(usage));
+    const kw = matchedCats();
+    const dProfile = difficultyProfile();
+    const budget = budgetMinutes();
+    const perMin = budget / missionCount(budget);
+    const activeCats = (typeof ExtChallenges !== "undefined") ? ExtChallenges.activeCats() : new Set();
+    // dificultad objetivo: un punto por encima de lo superado (zona de confort)
+    const target = Math.min(5, Math.max(1, Math.round(dProfile.avg || 1.5) + (dProfile.count >= 3 ? 1 : 0)));
+    return DAILY_MISSION_TEMPLATES.map(t => {
+      let s = 1;
+      if (recentTids.has(t.id)) s -= 3;                      // no repetir en 14 días
+      s += 2 * (1 - (usage[t.cat] || 0) / maxUse);           // categorías menos trabajadas
+      if (kw[t.cat]) s += 1.2;                               // objetivos/hábitos/tareas
+      if (activeCats.has(t.cat)) s += 1.0;                   // desafío extendido activo
+      s -= Math.abs(t.diff - target) * 0.35;                 // dificultad progresiva
+      if (t.min > perMin * 1.6) s -= 1.5;                     // que quepa en el presupuesto
+      s += rnd() * 1.5;                                      // jitter determinista
+      return { t, s };
+    });
+  }
+
+  // Selección con distribución de categorías: máximo 1 por categoría
+  function pickFor(dateKey, n, salt, excludeTids) {
+    const scored = scoreTemplates(dateKey, salt).filter(x => !excludeTids || !excludeTids.has(x.t.id));
+    scored.sort((a, b) => b.s - a.s);
+    const picked = [];
+    const usedCats = new Set();
+    for (const c of scored) {
+      if (picked.length >= n) break;
+      if (usedCats.has(c.t.cat)) continue;
+      usedCats.add(c.t.cat);
+      picked.push(c.t);
+    }
+    for (const c of scored) { // relleno si hiciera falta (9 categorías > 5)
+      if (picked.length >= n) break;
+      if (!picked.includes(c.t)) picked.push(c.t);
+    }
+    return picked.map((t, i) => ({
+      slot: String(i), tid: t.id, cat: t.cat, diff: t.diff, min: t.min,
+      st: "active", ts: Date.now(), doneTs: null, abandonedTs: null,
+    }));
+  }
+
+  function pruneLog() {
+    const gs = state.gameSettings;
+    if (!Array.isArray(gs.dailyMissionLog)) { gs.dailyMissionLog = []; return; }
+    const from = shiftDate(todayStr(), -LOG_DAYS);
+    gs.dailyMissionLog = gs.dailyMissionLog.filter(e => e.d >= from);
+  }
+
+  // Genera (o reutiliza) las misiones de hoy. Persistente por fecha.
+  function ensure(dateKey) {
+    const key = dateKey || todayStr();
+    const gs = state.gameSettings;
+    if (!gs.dailyMissions || gs.dailyMissions.key !== key) {
+      const n = missionCount(budgetMinutes());
+      const items = pickFor(key, n, "day", new Set());
+      gs.dailyMissions = { key, items, attempts: {} };
+      if (!Array.isArray(gs.dailyMissionLog)) gs.dailyMissionLog = [];
+      items.forEach(it => gs.dailyMissionLog.push({ d: key, tid: it.tid, cat: it.cat, diff: it.diff, st: 0 }));
+      pruneLog();
+      saveState();
+    }
+    return gs.dailyMissions;
+  }
+
+  // Vista pura (sin persistir) para simulaciones y pruebas
+  function preview(dateKey) {
+    const n = missionCount(budgetMinutes());
+    return pickFor(dateKey || todayStr(), n, "day", new Set());
+  }
+
+  // Misiones de hoy con su plantilla y XP
+  function active() {
+    const dm = ensure();
+    return dm.items.map(it => {
+      const tmpl = DAILY_MISSION_TEMPLATES.find(t => t.id === it.tid) || null;
+      return {
+        ...it, tmpl,
+        title: tmpl ? tmpl.title : { es: "?", en: "?" },
+        desc: tmpl ? tmpl.desc : { es: "", en: "" },
+        xp: missionXp(it.diff),
+        catInfo: MISSION_CATEGORIES[it.cat] || null,
+      };
+    });
+  }
+
+  // Completar: valida estado activo y otorga XP una sola vez (ledger)
+  function complete(slot) {
+    const dm = ensure();
+    const it = dm.items.find(x => x.slot === String(slot) && x.st === "active");
+    if (!it) return 0;
+    it.st = "done"; it.doneTs = Date.now();
+    const log = state.gameSettings.dailyMissionLog;
+    const e = log.find(x => x.d === dm.key && x.tid === it.tid);
+    if (e) e.st = 1;
+    const dedupe = "MISSION2:" + dm.key + ":" + it.slot + ":" + it.tid;
+    const xp = missionXp(it.diff);
+    let gained = 0;
+    if (!state.game.ledger.some(x => x.dedupeKey === dedupe)) {
+      state.game.ledger.push({ id: uid(), dedupeKey: dedupe, type: "MISSION_DONE", xp, ts: Date.now() });
+      state.game.xp += xp;
+      gained = xp;
+    }
+    saveState();
+    return gained;
+  }
+
+  // Abandonar: sin XP, sin penalización; trae un reemplazo (máx. 2 por hueco)
+  function abandon(slot) {
+    const dm = ensure();
+    const it = dm.items.find(x => x.slot === String(slot) && x.st === "active");
+    if (!it) return null;
+    it.st = "abandoned"; it.abandonedTs = Date.now();
+    const log = state.gameSettings.dailyMissionLog;
+    const e = log.find(x => x.d === dm.key && x.tid === it.tid);
+    if (e) e.st = 2;
+    const base = String(slot).split(".")[0];
+    dm.attempts = dm.attempts || {};
+    let replacement = null;
+    if ((dm.attempts[base] || 0) < 2) {
+      dm.attempts[base] = (dm.attempts[base] || 0) + 1;
+      const exclude = new Set(dm.items.filter(x => x.st === "active").map(x => x.tid));
+      exclude.add(it.tid);
+      replacement = pickFor(dm.key, 1, "ab" + base + "-" + dm.attempts[base], exclude)[0] || null;
+      if (replacement) {
+        replacement.slot = base + "." + dm.attempts[base];
+        dm.items.push(replacement);
+        log.push({ d: dm.key, tid: replacement.tid, cat: replacement.cat, diff: replacement.diff, st: 0 });
+      }
+    }
+    pruneLog();
+    saveState();
+    return replacement;
+  }
+
+  // Estadísticas por categoría (hechas / totales) en los últimos N días
+  function statsByCategory(days) {
+    const from = shiftDate(todayStr(), -(days || 30));
+    const counts = {};
+    Object.keys(MISSION_CATEGORIES).forEach(c => counts[c] = { done: 0, total: 0 });
+    (state.gameSettings.dailyMissionLog || []).forEach(e => {
+      if (e.d >= from && counts[e.cat]) { counts[e.cat].total++; if (e.st === 1) counts[e.cat].done++; }
+    });
+    return counts;
+  }
+
+  function history(days) {
+    const from = shiftDate(todayStr(), -(days || 30));
+    return (state.gameSettings.dailyMissionLog || []).filter(e => e.d >= from).slice().reverse();
+  }
+
+  return { ensure, preview, active, complete, abandon, statsByCategory, history,
+           budgetMinutes, missionCount, missionXp };
 })();
 
 /* ============================================================
@@ -7644,10 +9268,181 @@ function renderTodayChallenge() {
   if (retryBtn) retryBtn.onclick = () => { Challenges.reroll(); renderTodayChallenge(); };
 }
 
+/* ---------- MISIONES DIARIAS V2 (v7) ---------- */
+function renderDailyMissions() {
+  const grid = document.getElementById("dm-grid");
+  const countEl = document.getElementById("dm-count");
+  const section = document.getElementById("dm-section");
+  if (!grid) return;
+  // Sin gamificación no hay misiones (respeta el ajuste global)
+  if (!state.gameSettings.gameEnabled) { if (section) section.style.display = "none"; return; }
+  if (section) section.style.display = "";
+  const items = DailyMissions.active();
+  const done = items.filter(m => m.st === "done").length;
+  if (countEl) countEl.textContent = done + "/" + items.length;
+  const L = state.profile.locale === "es" ? "es" : "en";
+  grid.innerHTML = "";
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="emoji">⚔️</div><p>${t("dm.empty")}</p></div>`;
+    return;
+  }
+  items.forEach(m => {
+    const cat = m.catInfo || { icon: "⚔️", es: "?", en: "?" };
+    const card = document.createElement("div");
+    card.className = "dm-card" + (m.st === "done" ? " dm-done" : m.st === "abandoned" ? " dm-abandoned" : "");
+    const statusHtml = m.st === "done"
+      ? `<div class="dm-status">✓ ${t("dm.completed")} · +${m.xp} XP</div>`
+      : m.st === "abandoned"
+        ? `<div class="dm-status">✕ ${t("dm.abandoned")}</div>`
+        : `<div class="dm-actions">
+             <button class="dm-btn ok" data-act="complete">✓ ${t("dm.complete")}</button>
+             <button class="dm-btn no" data-act="abandon" title="${t("dm.abandon")}">✕</button>
+           </div>`;
+    card.innerHTML = `
+      <div class="dm-top">
+        <span class="dm-cat">${cat.icon} ${escapeHtml(cat[L] || cat.es)}</span>
+        <span class="dm-diff">${t("dm.difficulty")} ${m.diff}/5</span>
+      </div>
+      <div class="dm-title">${escapeHtml(m.title[L] || "")}</div>
+      <div class="dm-desc">${escapeHtml(m.desc[L] || "")}</div>
+      <div class="dm-meta"><span>⏱ ${m.min} ${t("dm.minutes")}</span><span class="dm-xp">+${m.xp} XP</span></div>
+      ${statusHtml}`;
+    const okBtn = card.querySelector('[data-act="complete"]');
+    if (okBtn) okBtn.onclick = () => {
+      const gained = DailyMissions.complete(m.slot);
+      if (gained > 0) {
+        toast(`+${gained} XP · ${t("dm.completeToast")}`);
+        if (window.Character) Character.setState("success", 1800);
+      }
+      renderDailyMissions(); renderProgressBars();
+    };
+    const noBtn = card.querySelector('[data-act="abandon"]');
+    if (noBtn) noBtn.onclick = () => {
+      confirmDelete(t("dm.confirmAbandon"), () => {
+        const rep = DailyMissions.abandon(m.slot);
+        toast(rep ? t("dm.abandonToast") : t("dm.abandonNoRep"));
+        renderDailyMissions();
+      }, { icon: "🏳️", okLabel: t("dm.abandon") });
+    };
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- DESAFÍOS EXTENDIDOS (v7): semanal / mensual / jefe ---------- */
+function renderExtChallenges() {
+  const wrap = document.getElementById("extch-wrap");
+  if (!wrap) return;
+  const L = state.profile.locale === "es" ? "es" : "en";
+  const info = ExtChallenges.info();
+  wrap.innerHTML = "";
+  info.forEach(c => {
+    const kindLabel = c.period === "week" ? t("ext.weekly") : c.period === "month" ? t("ext.monthly") : t("ext.boss");
+    const tagText = c.period === "boss" ? t("ext.bossTag") : kindLabel;
+    const card = document.createElement("div");
+    card.className = "extch-card x-" + c.period
+      + (c.done ? " xc-done" : "") + ((c.active && c.reachable && !c.done) ? " xc-reached" : "");
+    let actions = "";
+    if (c.done) {
+      actions = `<div class="xc-done">✓ ${t("ext.claimed")} · +${c.reward} XP</div>`;
+    } else if (!c.active) {
+      actions = `<button class="xc-btn accept" data-act="accept">${t("ext.accept")}</button>`;
+    } else if (c.reachable) {
+      actions = `<button class="xc-btn claim" data-act="claim">✓ ${t("ext.claim")} · +${c.reward} XP</button>`;
+    } else {
+      actions = `<button class="xc-btn" disabled>${t("ext.claim")} · ${c.progress}/${c.target}</button>`;
+    }
+    card.innerHTML = `
+      <div class="xc-head">
+        <span class="xc-tag">${tagText} · ${kindLabel}</span>
+        <span class="xc-reward">+${c.reward} XP</span>
+      </div>
+      <div class="xc-title">${escapeHtml(c.title[L] || "")}</div>
+      <div class="xc-desc">${escapeHtml(c.desc[L] || "")}</div>
+      <div class="xc-bar"><span style="width:${c.pct}%"></span></div>
+      <div class="xc-prog">${c.progress}/${c.target} · ${c.pct}%</div>
+      <div class="xc-actions">${actions}</div>`;
+    const acc = card.querySelector('[data-act="accept"]');
+    if (acc) acc.onclick = () => {
+      ExtChallenges.accept(c.period);
+      toast(t("ext.accepted"));
+      renderExtChallenges();
+    };
+    const clm = card.querySelector('[data-act="claim"]');
+    if (clm) clm.onclick = () => {
+      const gained = ExtChallenges.claim(c.period);
+      if (gained > 0) {
+        toast(`+${gained} XP · ${kindLabel}`);
+        if (window.Character) Character.setState("success", 2000);
+      }
+      renderExtChallenges(); renderProgressBars();
+    };
+    wrap.appendChild(card);
+  });
+}
+
+/* ---------- FAVORITAS DE FRASES (v7) ---------- */
+function toggleQuoteFav(id) {
+  const favs = state.gameSettings.quoteFavorites || (state.gameSettings.quoteFavorites = []);
+  const i = favs.indexOf(id);
+  if (i >= 0) favs.splice(i, 1); else favs.push(id);
+  saveState();
+  renderQuote(); renderQuoteFavorites();
+  toast(i >= 0 ? t("quote.unfav") : t("quote.fav"));
+}
+function renderQuoteFavorites() {
+  const section = document.getElementById("qfav-section");
+  const list = document.getElementById("qfav-list");
+  const countEl = document.getElementById("qfav-count");
+  if (!section || !list) return;
+  const favs = state.gameSettings.quoteFavorites || [];
+  section.style.display = favs.length ? "" : "none";
+  if (!favs.length) { if (countEl) countEl.textContent = ""; return; }
+  if (countEl) countEl.textContent = String(favs.length);
+  const L = state.profile.locale === "es" ? "es" : "en";
+  list.innerHTML = "";
+  favs.forEach(id => {
+    const q = QUOTES.find(x => x.id === id);
+    if (!q) return;
+    const item = document.createElement("div");
+    item.className = "qfav-item";
+    item.innerHTML = `
+      <div class="q-text">“${escapeHtml(q[L].text)}”</div>
+      <div class="q-foot">
+        <span>— ${escapeHtml(q[L].author)} · ${t("quote.cat." + q.cat)}</span>
+        <button class="q-remove" title="${t("quote.unfav")}">✕</button>
+      </div>`;
+    item.querySelector(".q-remove").onclick = () => toggleQuoteFav(id);
+    list.appendChild(item);
+  });
+}
+
+/* ---------- ESTADÍSTICAS DE MISIONES POR CATEGORÍA (v7) ---------- */
+function renderMissionStats() {
+  const grid = document.getElementById("mcat-grid");
+  const section = document.getElementById("dm-stats-section");
+  if (!grid || !section) return;
+  const stats = DailyMissions.statsByCategory(30);
+  let any = 0;
+  Object.values(stats).forEach(s => any += s.done);
+  section.style.display = any > 0 ? "" : "none";
+  if (!any) return;
+  const L = state.profile.locale === "es" ? "es" : "en";
+  grid.innerHTML = "";
+  Object.keys(MISSION_CATEGORIES).forEach(cat => {
+    const c = MISSION_CATEGORIES[cat];
+    const s = stats[cat] || { done: 0, total: 0 };
+    const cell = document.createElement("div");
+    cell.className = "mcat-cell";
+    cell.innerHTML = `<div class="ic">${c.icon}</div><div class="v">${s.done}</div><div class="l">${escapeHtml(c[L] || c.es)}</div>`;
+    grid.appendChild(cell);
+  });
+}
+
 function renderToday() {
   renderProgressBars();
   renderQuote();
   renderTodayChallenge();
+  renderDailyMissions();
   renderDailyReviewCard();
   const today = todayStr();
   const todays = state.tasks.filter(x => x.date === today);
@@ -7833,11 +9628,15 @@ async function toggleTask(id, originEl) {
    HELPERS REUTILIZABLES: confirmar borrado + edición de formularios
    ============================================================ */
 // Modal de confirmación. Uso: confirmDelete("¿Borrar?", () => { ... })
-function confirmDelete(msg, onOk) {
+// v7: opts opcional { icon, okLabel } para confirmaciones no destructivas
+// (p. ej. abandonar misión). Sin opts mantiene el comportamiento previo.
+function confirmDelete(msg, onOk, opts) {
   const ov = document.getElementById("confirm-overlay");
   document.getElementById("confirm-msg").textContent = msg;
-  ov.classList.add("open");
+  document.getElementById("confirm-icon").textContent = (opts && opts.icon) || "🗑️";
   const ok = document.getElementById("confirm-ok");
+  ok.textContent = (opts && opts.okLabel) || t("common.delete");
+  ov.classList.add("open");
   const cancel = document.getElementById("confirm-cancel");
   const close = () => { ov.classList.remove("open"); ok.onclick = null; cancel.onclick = null; };
   ok.onclick = () => { close(); onOk(); };
@@ -8088,6 +9887,7 @@ function getFilteredJournal() {
 }
 
 function renderJournal() {
+  renderQuoteFavorites(); // v7: frases guardadas
   const list = document.getElementById("journal-list");
   const countEl = document.getElementById("journal-count");
   list.innerHTML = "";
@@ -9057,6 +10857,7 @@ function renderMissions() {
 /* ---------- CHALLENGES (zona de confort) ---------- */
 function renderChallenges() {
   const L = state.profile.locale;
+  renderExtChallenges(); // v7: semanal / mensual / jefe
   const { entry, tmpl } = Challenges.dailyTemplate();
   const cat = CHALLENGE_CATEGORIES[tmpl.cat];
   const hero = document.getElementById("challenge-hero");
@@ -9196,6 +10997,7 @@ function renderProgress() {
   const rank = rankFromLevel(lp.level);
   const form = currentForm(lp.level);
   const stats = computeStats();
+  renderMissionStats(); // v7: misiones por categoría
 
   // Character display — Guerrero Dorado: etapa de evolución + cuerpo completo
   const evoCtx = CharacterController.evolution();
@@ -9317,6 +11119,19 @@ function renderSettings() {
   const cats = state.gameSettings.quoteCats || {};
   document.querySelectorAll("#set-quote-cats button").forEach(b =>
     b.classList.toggle("active", cats[b.dataset.v] !== false));
+  // v7: tiempo disponible para misiones diarias
+  const availEl = document.getElementById("set-avail-min");
+  if (availEl) {
+    availEl.value = (typeof state.gameSettings.availableMinutes === "number")
+      ? state.gameSettings.availableMinutes : 45;
+    availEl.onchange = () => {
+      const v = Math.max(15, Math.min(180, parseInt(availEl.value) || 45));
+      state.gameSettings.availableMinutes = v;
+      availEl.value = v;
+      saveState();
+      toast(t("toast.saved"));
+    };
+  }
   // mostrar/ocultar secciones gamificadas según gameEnabled
   document.querySelectorAll("[data-gamified]").forEach(el => {
     el.style.display = state.gameSettings.gameEnabled ? "" : "none";
@@ -9346,6 +11161,14 @@ const XP_LABELS = {
   STARTNOW_STREAK_7:    { es:"Racha START NOW 7 días",   en:"7-day START NOW streak" },
   STARTNOW_STREAK_30:   { es:"Racha START NOW 30 días",   en:"30-day START NOW streak" },
   STARTNOW_STREAK_100:  { es:"Racha START NOW 100 días", en:"100-day START NOW streak" },
+  MISSION_D1:          { es:"Misión diaria · dif. 1",   en:"Daily mission · diff. 1" },
+  MISSION_D2:          { es:"Misión diaria · dif. 2",   en:"Daily mission · diff. 2" },
+  MISSION_D3:          { es:"Misión diaria · dif. 3",   en:"Daily mission · diff. 3" },
+  MISSION_D4:          { es:"Misión diaria · dif. 4",   en:"Daily mission · diff. 4" },
+  MISSION_D5:          { es:"Misión diaria · dif. 5",   en:"Daily mission · diff. 5" },
+  CHALLENGE_WEEKLY:    { es:"Desafío semanal",          en:"Weekly challenge" },
+  CHALLENGE_MONTHLY:   { es:"Desafío mensual",          en:"Monthly challenge" },
+  CHALLENGE_BOSS:      { es:"Desafío jefe",             en:"Boss challenge" },
 };
 function renderXpConfig() {
   const grid = document.getElementById("xp-config-grid");
@@ -9631,10 +11454,11 @@ document.getElementById("l-save").onclick = async () => {
 
 /* Journal form */
 let jMood = "🙂";
-function openJournalForm(editId) {
+function openJournalForm(editId, prefill) {
   editingId = editId || null;
   const j = editId ? state.journal.find(x => x.id === editId) : null;
-  document.getElementById("j-text").value = j ? j.text : "";
+  // v7: prefill opcional (pregunta de reflexión de la frase del día)
+  document.getElementById("j-text").value = j ? j.text : (prefill ? prefill + "\n\n" : "");
   jMood = j ? (j.mood || "🙂") : "🙂";
   document.querySelectorAll("#j-mood button").forEach(b => b.classList.toggle("active", b.dataset.v === jMood));
   document.getElementById("j-save").textContent = j ? t("common.save") : t("journal.add");
@@ -9822,6 +11646,10 @@ document.querySelectorAll("#set-quote-cats button").forEach(b => b.onclick = () 
 });
 // Botones de la tarjeta de frase
 document.getElementById("quote-shuffle").onclick = () => quoteShuffle();
+document.getElementById("quote-fav").onclick = () => {
+  const { quote } = quoteOfDay();
+  if (quote && quote.id != null) toggleQuoteFav(quote.id);
+};
 document.getElementById("quote-copy").onclick = () => {
   const { quote } = quoteOfDay();
   const loc = state.profile.locale === "es" ? "es" : "en";
@@ -10011,7 +11839,7 @@ if (typeof CharacterController !== "undefined") CharacterController.init();
   // 2. Service worker (cache-first del index.html para offline)
   if ("serviceWorker" in navigator) {
     const swCode = `
-      const CACHE = "lifeos-v1";
+      const CACHE = "lifeos-v2"; // v7: bump de caché al publicar Misiones v2
       const ASSETS = ["./", "./index.html"];
       self.addEventListener("install", e => {
         self.skipWaiting();
@@ -10054,6 +11882,7 @@ window.LifeOS = {
   SCHEMA_VERSION, buildBackup, applyBackup, stateToCloud, cloudToState,
   FocusService, EnergyService, ReviewService, SkillService, TimelineService,
   PatternService, LinkService, AIService, ActionRegistry,
+  Missions, Challenges, DailyMissions, ExtChallenges, MISSION_CATEGORIES, QUOTES,
 };
 
 </script>
